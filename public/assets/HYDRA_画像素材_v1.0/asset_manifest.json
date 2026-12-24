@@ -1,0 +1,417 @@
+{
+  "project": "H.Y.D.R.A",
+  "version": "1.0",
+  "root": "public",
+  "assets": [
+    {
+      "label": "市街地",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/battle_city.webp",
+      "width": 1672,
+      "height": 941,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 356848
+    },
+    {
+      "label": "平原",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/battle_plains.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 63924
+    },
+    {
+      "label": "DUST BASIN",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/dust_basin.webp",
+      "width": 1672,
+      "height": 941,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 337124
+    },
+    {
+      "label": "製造ライン",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/fabrication_background.webp",
+      "width": 1672,
+      "height": 941,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 304336
+    },
+    {
+      "label": "格納庫",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/hangar_background.webp",
+      "width": 1672,
+      "height": 941,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 195294
+    },
+    {
+      "label": "整備・強化",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/maintenance_deck.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 80758
+    },
+    {
+      "label": "素材抽選・保管庫",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/supply_depot.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 67606
+    },
+    {
+      "label": "訓練場",
+      "category": "backgrounds",
+      "path": "assets/backgrounds/training_zone.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 54434
+    },
+    {
+      "label": "AEGIS-01 三面コンセプト",
+      "category": "blueprints",
+      "path": "assets/blueprints/aegis01_blueprint.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 2178744
+    },
+    {
+      "label": "ORE-EATER / TYPE-01 三面コンセプト",
+      "category": "blueprints",
+      "path": "assets/blueprints/ore_eater_blueprint.png",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 2711210
+    },
+    {
+      "label": "THERMAL PREDATOR / TYPE-02 三面コンセプト",
+      "category": "blueprints",
+      "path": "assets/blueprints/thermal_predator_blueprint.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 2275082
+    },
+    {
+      "label": "コイン",
+      "category": "currency",
+      "path": "assets/currency/coin.png",
+      "width": 444,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 277432
+    },
+    {
+      "label": "不思議な石",
+      "category": "currency",
+      "path": "assets/currency/mysterious_stone.png",
+      "width": 443,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 221410
+    },
+    {
+      "label": "銅線",
+      "category": "materials",
+      "path": "assets/materials/copper_wire.png",
+      "width": 443,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 260285
+    },
+    {
+      "label": "高密度結晶",
+      "category": "materials",
+      "path": "assets/materials/high_density_crystal.png",
+      "width": 444,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 252796
+    },
+    {
+      "label": "鉄材",
+      "category": "materials",
+      "path": "assets/materials/iron_ingot.png",
+      "width": 444,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 243686
+    },
+    {
+      "label": "怪獣性特殊物質",
+      "category": "materials",
+      "path": "assets/materials/monster_matter.png",
+      "width": 443,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 264752
+    },
+    {
+      "label": "強化ボルト",
+      "category": "materials",
+      "path": "assets/materials/reinforced_bolt.png",
+      "width": 444,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 251897
+    },
+    {
+      "label": "チタン装甲片",
+      "category": "materials",
+      "path": "assets/materials/titanium_armor_fragment.png",
+      "width": 443,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 256145
+    },
+    {
+      "label": "協力討伐",
+      "category": "missions",
+      "path": "assets/missions/coop.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 116724
+    },
+    {
+      "label": "対戦",
+      "category": "missions",
+      "path": "assets/missions/pvp.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 81864
+    },
+    {
+      "label": "侵入：平原迎撃",
+      "category": "missions",
+      "path": "assets/missions/story.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 105260
+    },
+    {
+      "label": "模擬戦闘",
+      "category": "missions",
+      "path": "assets/missions/training.webp",
+      "width": 834,
+      "height": 468,
+      "format": "WEBP",
+      "transparent": false,
+      "bytes": 85008
+    },
+    {
+      "label": "ORE-EATER / TYPE-01",
+      "category": "monsters",
+      "path": "assets/monsters/ore_eater_type01.png",
+      "width": 1374,
+      "height": 1145,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 2907767
+    },
+    {
+      "label": "THERMAL PREDATOR / TYPE-02",
+      "category": "monsters",
+      "path": "assets/monsters/thermal_predator_type02.png",
+      "width": 1752,
+      "height": 897,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 1715416
+    },
+    {
+      "label": "UNKNOWN SIGNAL",
+      "category": "monsters",
+      "path": "assets/monsters/unknown_signal.png",
+      "width": 887,
+      "height": 887,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 593617
+    },
+    {
+      "label": "Bastion Core",
+      "category": "parts",
+      "path": "assets/parts/chest/bastion_core.png",
+      "width": 443,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 211178
+    },
+    {
+      "label": "Vanguard Plating Mk.I",
+      "category": "parts",
+      "path": "assets/parts/chest/vanguard_plating_mk1.png",
+      "width": 627,
+      "height": 627,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 419639
+    },
+    {
+      "label": "汎用関節（追加案）",
+      "category": "parts",
+      "path": "assets/parts/common/articulated_joint.png",
+      "width": 443,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 133150
+    },
+    {
+      "label": "Helios Reactor",
+      "category": "parts",
+      "path": "assets/parts/engine/helios_reactor.png",
+      "width": 444,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 178666
+    },
+    {
+      "label": "Helios Reactor / B",
+      "category": "parts",
+      "path": "assets/parts/engine/helios_reactor_b.png",
+      "width": 627,
+      "height": 627,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 447307
+    },
+    {
+      "label": "Aegis Crown",
+      "category": "parts",
+      "path": "assets/parts/head/aegis_crown.png",
+      "width": 444,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 156973
+    },
+    {
+      "label": "Valkyrie Guard",
+      "category": "parts",
+      "path": "assets/parts/left_arm/valkyrie_guard.png",
+      "width": 443,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 177367
+    },
+    {
+      "label": "Strider L",
+      "category": "parts",
+      "path": "assets/parts/left_leg/strider_l.png",
+      "width": 443,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 122115
+    },
+    {
+      "label": "Ion Fist Mk.II",
+      "category": "parts",
+      "path": "assets/parts/right_arm/ion_fist_mk2.png",
+      "width": 444,
+      "height": 444,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 150388
+    },
+    {
+      "label": "Ion Fist Mk.III",
+      "category": "parts",
+      "path": "assets/parts/right_arm/ion_fist_mk3.png",
+      "width": 627,
+      "height": 627,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 297940
+    },
+    {
+      "label": "Strider R",
+      "category": "parts",
+      "path": "assets/parts/right_leg/strider_r.png",
+      "width": 444,
+      "height": 443,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 120061
+    },
+    {
+      "label": "素材補給コンテナ",
+      "category": "props",
+      "path": "assets/props/supply_crate.png",
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 2106226
+    },
+    {
+      "label": "トレーニングターゲット",
+      "category": "props",
+      "path": "assets/props/training_target.png",
+      "width": 887,
+      "height": 887,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 648800
+    },
+    {
+      "label": "未発見レシピ",
+      "category": "props",
+      "path": "assets/props/unknown_schematic.png",
+      "width": 627,
+      "height": 627,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 315754
+    },
+    {
+      "label": "HYDRA-01 / AEGIS",
+      "category": "robots",
+      "path": "assets/robots/aegis01_full.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 2503129
+    }
+  ]
+}

@@ -308,3 +308,64 @@ button { color: inherit; cursor: pointer; }
   .quick-card > b { font-size: 17px; }
   .toast { right: 22px; bottom: 18px; }
 }
+
+/* HYDRA image pack integration */
+.currency-icon { width: 17px; height: 17px; display: inline-grid; place-items: center; }
+.currency-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hangar-view, .customize-view, .gacha-view, .manufacture-view, .maintenance-view { position: relative; isolation: isolate; }
+.hangar-view::before, .customize-view::before, .gacha-view::before, .manufacture-view::before, .maintenance-view::before {
+  content: '';
+  position: absolute;
+  inset: -32px -42px -45px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 11, 18, .78), rgba(7, 11, 18, .97)), var(--screen-bg) center / cover;
+  opacity: .55;
+}
+.hangar-view, .customize-view, .gacha-view, .manufacture-view, .maintenance-view {
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg, rgba(7, 11, 18, .72), rgba(7, 11, 18, .92)), var(--screen-bg);
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}
+.hangar-view::before, .customize-view::before, .gacha-view::before, .manufacture-view::before, .maintenance-view::before { display: none; }
+.mech-model { width: 300px; height: 430px; bottom: 5px; }
+.mech-rendered { width: 100%; height: 100%; display: block; object-fit: contain; mix-blend-mode: screen; filter: drop-shadow(0 0 18px rgba(82, 216, 255, .2)); }
+.mech-model .mech-part, .mech-model .mech-shadow { display: none; }
+.slot-icon, .inventory-art, .recipe-art, .material-icon, .listing-art, .part-glyph, .tuning-glyph { overflow: hidden; }
+.slot-icon { padding: 2px; }
+.slot-icon img, .inventory-art img, .recipe-art img, .material-icon img, .listing-art img, .part-glyph img, .tuning-glyph img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.part-glyph, .tuning-glyph { padding: 3px; }
+.supply-hero { background-image: linear-gradient(135deg, rgba(33, 31, 29, .68), rgba(12, 17, 25, .82)), var(--screen-bg); background-position: center, center; background-size: cover, cover; background-repeat: no-repeat; }
+.supply-crate-art { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 18px rgba(255, 184, 77, .25)); }
+.sortie-map { background-image: linear-gradient(135deg, rgba(19, 35, 47, .64), rgba(8, 14, 21, .84)), var(--screen-bg); background-position: center, center; background-size: cover, cover; background-repeat: no-repeat; }
+.mission-card { background: linear-gradient(135deg, rgba(19, 30, 45, .84), rgba(9, 15, 24, .9)), var(--mission-card-bg) center / cover; background-blend-mode: normal, soft-light; }
+.job-icon { overflow: hidden; padding: 3px; }
+.battle-sky { background-image: linear-gradient(180deg, rgba(45, 66, 88, .3), rgba(24, 32, 37, .5) 43%, rgba(11, 15, 17, .78) 80%), var(--battle-bg); background-position: center, center; background-size: cover, cover; background-repeat: no-repeat; }
+.battle-sky .moon, .battle-sky .mountain, .battle-sky .dust { display: none; }
+.enemy-rendered { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 0 16px rgba(255, 86, 74, .35)); }
+.codex-monster img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.locked-monster img { filter: grayscale(1) brightness(.55); opacity: .7; }
+.view { position: relative; isolation: isolate; }
+.screen-backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .24; filter: brightness(.72) saturate(.82); pointer-events: none; }
+.supply-hero, .sortie-map, .mission-card, .battle-sky { isolation: isolate; }
+.panel-background, .mission-background, .battle-background { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.panel-background { opacity: .26; filter: brightness(.7) saturate(.82); }
+.mission-background { opacity: .27; filter: brightness(.62) saturate(.85); }
+.battle-background { opacity: .82; filter: brightness(.62) saturate(.76); }
+
+@media (max-width: 650px) {
+  .mech-model { width: 220px; height: 300px; transform: translateX(-50%); }
+  .mech-medium .mech-model { transform: translateX(-50%); }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .mech-model { width: 190px; height: 220px; transform: translateX(-50%); }
+  .mech-medium .mech-model { transform: translateX(-50%); }
+}
