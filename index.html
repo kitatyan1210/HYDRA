@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b12" />
+    <meta name="description" content="H.Y.D.R.A prototype hangar interface" />
+    <title>H.Y.D.R.A // Hangar Prototype</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">UNITED DEFENSE NETWORK</p>
+            <div class="brand-name">H.Y.D.R.A</div>
+          </div>
+        </div>
+
+        <div class="operator-card">
+          <div class="operator-avatar">K</div>
+          <div class="operator-meta">
+            <span class="label">OPERATOR</span>
+            <strong>北田 雄紀</strong>
+            <span class="online-dot">ONLINE / RANK 12</span>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <nav class="primary-nav" aria-label="メインメニュー">
+          <span class="nav-caption">COMMAND DECK</span>
+          <button class="nav-item active" data-view="hangar"><span class="nav-icon">⌂</span><span>格納庫</span><kbd>01</kbd></button>
+          <button class="nav-item" data-view="customize"><span class="nav-icon">◈</span><span>機体構成</span><kbd>02</kbd></button>
+          <button class="nav-item" data-view="battle"><span class="nav-icon">⊕</span><span>出撃</span><kbd>03</kbd></button>
+          <button class="nav-item" data-view="manufacture"><span class="nav-icon">⌬</span><span>製造ライン</span><kbd>04</kbd></button>
+          <button class="nav-item" data-view="gacha"><span class="nav-icon">✧</span><span>素材抽選</span><kbd>05</kbd></button>
+          <button class="nav-item" data-view="maintenance"><span class="nav-icon">⚒</span><span>整備・強化</span></button>
+
+          <span class="nav-caption nav-caption-gap">INTELLIGENCE</span>
+          <button class="nav-item" data-view="inventory"><span class="nav-icon">▦</span><span>保管庫</span></button>
+          <button class="nav-item" data-view="missions"><span class="nav-icon">◉</span><span>ミッション</span><span class="nav-badge">3</span></button>
+          <button class="nav-item" data-view="codex"><span class="nav-icon">▤</span><span>戦術図鑑</span></button>
+          <button class="nav-item" data-view="market"><span class="nav-icon">◇</span><span>取引所</span></button>
+          <button class="nav-item" data-view="rankings"><span class="nav-icon">♛</span><span>ランキング</span></button>
+          <button class="nav-item" data-view="social"><span class="nav-icon">◎</span><span>フレンド</span></button>
+          <button class="nav-item" data-view="admin"><span class="nav-icon">▥</span><span>運用コンソール</span><small class="nav-dev">DEV</small></button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>設定</span></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="network-status"><span class="status-pulse"></span><span>NETWORK STABLE</span><b>24ms</b></div>
+          <div class="build-label">BUILD 0.1.0 // SPIKE</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>COMMAND DECK</span><b>/</b><strong id="current-section">HANGAR</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button" data-action="notify" aria-label="通知">⌁<i></i></button>
+            <div class="currency-pair">
+              <span class="currency coin"><i>◉</i><strong id="coin-balance">12,840</strong></span>
+              <span class="currency stone"><i>◇</i><strong id="stone-balance">420</strong></span>
+            </div>
+            <div class="top-avatar">K<span></span></div>
+          </div>
+        </header>
+
+        <div id="page-content" class="page-content"></div>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
