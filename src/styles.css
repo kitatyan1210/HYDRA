@@ -257,3 +257,54 @@ button { color: inherit; cursor: pointer; }
   .mech-panel .mech-stage { height: 275px; }
   .mech-footer strong { font-size: 14px; }
 }
+
+/* Landscape phone layout: keep the hangar and controls side by side */
+@media (max-width: 900px) and (orientation: landscape) {
+  body { padding-bottom: 0; }
+  .app-shell { display: flex; min-height: 100dvh; }
+  .sidebar {
+    display: flex;
+    position: sticky;
+    inset: 0 auto auto 0;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 14px 8px;
+    border: 0;
+    border-right: 1px solid var(--line);
+  }
+  .brand-block { display: flex; justify-content: center; padding: 0 0 14px; }
+  .brand-block > div:last-child, .operator-meta, .chevron,
+  .nav-item span:not(.nav-icon), .nav-item kbd, .nav-caption,
+  .network-status, .build-label { display: none; }
+  .operator-card { justify-content: center; padding: 7px 0; margin: 0 0 10px; }
+  .primary-nav { gap: 3px; overflow-y: auto; }
+  .nav-item { justify-content: center; padding: 8px 4px; min-height: 38px; }
+  .nav-icon { font-size: 18px; }
+
+  .topbar { height: 56px; padding: 0 22px; }
+  .page-content { padding: 18px 22px 25px; max-width: none; }
+  .page-heading { margin-bottom: 15px; align-items: center; }
+  .page-heading h1, .battle-topline h1 { font-size: 32px; }
+
+  .hangar-layout { grid-template-columns: minmax(0, 1.08fr) minmax(270px, .92fr); gap: 12px; }
+  .right-stack { grid-template-columns: 1fr; gap: 12px; }
+  .mech-panel { min-height: 0; padding: 14px 16px 0; }
+  .mech-panel .mech-stage { height: 220px; margin: 10px -16px 0; }
+  .mech-footer { gap: 12px; padding: 10px 0; }
+  .mech-footer strong { font-size: 16px; }
+  .system-panel, .loadout-panel { padding: 16px; }
+  .slot-list { margin-top: 10px; }
+  .slot-row { min-height: 38px; padding: 6px; }
+  .slot-copy { gap: 2px; }
+  .slot-copy small { font-size: 8px; }
+  .slot-copy strong { font-size: 11px; }
+  .quick-actions { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .quick-card { min-height: 66px; padding: 10px; gap: 8px; }
+  .quick-icon { font-size: 22px; }
+  .quick-card strong { font-size: 14px; }
+  .quick-card em { font-size: 8px; }
+  .quick-card > b { font-size: 17px; }
+  .toast { right: 22px; bottom: 18px; }
+}
