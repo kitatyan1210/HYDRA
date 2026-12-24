@@ -1,0 +1,11 @@
+{
+  "name": "H.Y.D.R.A // Hangar Prototype",
+  "short_name": "H.Y.D.R.A",
+  "description": "H.Y.D.R.A browser action game prototype",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "orientation": "landscape"
+}
