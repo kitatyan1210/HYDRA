@@ -65,3 +65,103 @@ Composition/framing: centered full-body views, neutral pose, clearly separated h
 Style/medium: realistic industrial design sheet, neutral gray materials with cyan reactor accents  
 Constraints: no readable text, no logo, no watermark, no perspective distortion  
 Avoid: existing robot designs, weapon effects, dramatic pose, hidden joints
+
+## 追加生成バッチ（画像生成接続後に使用）
+
+すべて共通で「H.Y.D.R.A用のオリジナル素材」「既存作品・ロゴ・透かし・読める文字なし」「AEGIS/ORE-EATERの現在の質感に合わせる」を指定します。
+
+### 07 AEGIS バリエーション：VANGUARD CHEST
+
+Use case: product-mockup  
+Asset type: isolated transparent mech part card  
+Primary request: replaceable heavy chest armor module for the AEGIS defense mech, broad angular plates, amber reactor housing, worn gunmetal ceramic and visible bolts  
+Composition/framing: centered three-quarter view, single part only, clean silhouette  
+Lighting/mood: cool cyan edge light, restrained amber internal glow  
+Avoid: full robot, background scene, text, logo, watermark
+
+### 08 AEGIS バリエーション：VALKYRIE GUARD
+
+Use case: product-mockup  
+Asset type: isolated transparent mech part card  
+Primary request: modular left-arm defensive shield assembly for AEGIS, layered forearm armor with a compact energy barrier emitter, realistic industrial construction  
+Composition/framing: centered three-quarter view, single left-arm module, clean edges  
+Lighting/mood: cyan rim light with warm maintenance lamps  
+Avoid: sword, full robot, text, logo, watermark
+
+### 09 AEGIS バリエーション：HELIOS REACTOR
+
+Use case: product-mockup  
+Asset type: isolated transparent mech part card  
+Primary request: replaceable high-output reactor module for a humanoid defense mech, cylindrical core with armored heat sinks and small cyan-orange energy aperture  
+Composition/framing: centered object, front three-quarter view, no hands or body attached  
+Lighting/mood: dark studio, controlled glow, realistic metal and ceramic textures  
+Avoid: explosion, text, logo, watermark
+
+### 10 THERMAL PREDATOR TYPE-02
+
+Use case: stylized-concept  
+Asset type: original transparent creature cutout  
+Primary request: a fast thermal-hunting alien predator for the H.Y.D.R.A game, lean armored quadruped with elongated forelimbs, heat vents along the spine, orange thermal organs visible under dark plates  
+Composition/framing: full body, side three-quarter pose, readable silhouette  
+Lighting/mood: cool blue rim light and orange heat shimmer  
+Constraints: original creature design, transparent background, no gore, no text  
+Avoid: dinosaur-only anatomy, cute features, existing movie monster, watermark
+
+### 11 UNKNOWN SIGNAL
+
+Use case: stylized-concept  
+Asset type: mysterious transparent entity cutout  
+Primary request: an unidentified floating mineral-energy phenomenon, fractured dark crystal shell surrounding a soft cyan signal core, partially obscured by electromagnetic haze  
+Composition/framing: centered object with generous transparent margin, readable icon-like silhouette  
+Lighting/mood: cold cyan glow, subtle violet interference, dark high-contrast material  
+Avoid: readable symbols, letters, logo, human face, watermark
+
+### 12 BATTLE CITY
+
+Use case: stylized-concept  
+Asset type: realistic 16:9 battle environment background  
+Primary request: abandoned coastal industrial city prepared for a giant mech encounter, damaged towers, wet road, distant fires, open lower-center combat lane  
+Composition/framing: wide third-person game camera with clear space for HUD overlays  
+Lighting/mood: stormy blue night, restrained amber streetlights, realistic wet reflections  
+Avoid: visible characters, readable signs, modern brand marks, watermark
+
+### 13 TRAINING ZONE
+
+Use case: stylized-concept  
+Asset type: realistic 16:9 indoor training arena background  
+Primary request: underground defense training chamber with a large armored target structure, circular floor markings, maintenance gantries, open center for a player mech  
+Lighting/mood: cool industrial cyan lighting and a few amber safety lamps  
+Avoid: readable text, people, logos, watermark
+
+### 14 FABRICATION DECK
+
+Use case: stylized-concept  
+Asset type: realistic 16:9 manufacturing background  
+Primary request: heavy mech fabrication line with robotic cranes, suspended armor modules, welding sparks, material pallets, empty foreground UI-safe area  
+Lighting/mood: dark steel, warm welding light, cyan inspection lamps, cinematic haze  
+Avoid: readable text, workers in focus, logos, watermark
+
+### 15 MAINTENANCE DECK
+
+Use case: stylized-concept  
+Asset type: realistic 16:9 maintenance background  
+Primary request: close maintenance bay for a humanoid defense mech, repair gantries, diagnostic screens without readable text, spare armor modules and a central service platform  
+Lighting/mood: blue overhead work lights, amber repair lamps, realistic grease and metal texture  
+Avoid: readable text, logos, watermark
+
+### 16 SUPPLY DEPOT
+
+Use case: stylized-concept  
+Asset type: realistic 16:9 resource supply background  
+Primary request: secure military supply depot containing modular crates, mineral containers and holographic inventory lights, large negative space for a supply-drop card  
+Lighting/mood: dark blue industrial space with controlled gold highlights  
+Avoid: readable labels, logos, people, watermark
+
+### 17 AEGIS BLUEPRINT UPDATE
+
+Use case: stylized-concept  
+Asset type: clean mech reference sheet, 16:9  
+Primary request: original AEGIS defense mech shown in front, side and rear views with separated head, chest, arm, leg and reactor modules, neutral engineering presentation  
+Composition/framing: evenly spaced views, plain dark technical background, no text labels  
+Style/medium: realistic industrial design reference, consistent with the current AEGIS concept  
+Avoid: perspective distortion, dramatic pose, logos, watermark
