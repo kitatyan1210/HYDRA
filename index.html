@@ -36,7 +36,7 @@
         <nav class="primary-nav" aria-label="メインメニュー">
           <span class="nav-caption">COMMAND DECK</span>
           <button class="nav-item active" data-view="hangar"><span class="nav-icon">⌂</span><span>格納庫</span><kbd>01</kbd></button>
-          <button class="nav-item" data-view="customize"><span class="nav-icon">◈</span><span>機体構成</span><kbd>02</kbd></button>
+          <button class="nav-item" data-view="customize"><span class="nav-icon">◈</span><span>パーツ交換</span><kbd>02</kbd></button>
           <button class="nav-item" data-view="battle"><span class="nav-icon">⊕</span><span>出撃</span><kbd>03</kbd></button>
           <button class="nav-item" data-view="manufacture"><span class="nav-icon">⌬</span><span>製造ライン</span><kbd>04</kbd></button>
           <button class="nav-item" data-view="gacha"><span class="nav-icon">✧</span><span>素材抽選</span><kbd>05</kbd></button>
@@ -76,6 +76,10 @@
       </main>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./public/vendor/three.min.js"></script>
+    <script src="./public/flight-textures.js"></script>
+    <script src="./src/flight.js"></script>
+    <script src="./src/combat.js"></script>
     <script src="./src/app.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol === 'https:') {

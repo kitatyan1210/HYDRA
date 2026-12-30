@@ -1,10 +1,16 @@
-const CACHE_NAME = 'hydra-prototype-v3';
+const CACHE_NAME = 'hydra-prototype-v14';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './src/app.js',
+  './src/combat.js',
+  './public/vendor/three.min.js',
+  './public/flight-textures.js',
+  './src/flight.js',
   './src/styles.css',
+  ...['head','chest','rightArm','leftArm','rightLeg','leftLeg','engine'].flatMap(slot =>
+    ['', '-heavy'].map(suffix => './public/assembly/' + slot + suffix + '.webp')),
 ];
 
 self.addEventListener('install', (event) => {

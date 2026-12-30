@@ -369,3 +369,306 @@ button { color: inherit; cursor: pointer; }
   .mech-model { width: 190px; height: 220px; transform: translateX(-50%); }
   .mech-medium .mech-model { transform: translateX(-50%); }
 }
+
+
+.mech-model { container-type:size; display:grid; place-items:center; }
+.armor-frame { position:relative; width:min(100cqw, 80cqh); aspect-ratio:4/5; }
+.armor-frame::before {
+  content:""; position:absolute; inset:91% 2% -3%;
+  background:
+    radial-gradient(ellipse 18% 25% at 29% 44%,#000 10%,transparent 100%),
+    radial-gradient(ellipse 18% 25% at 71% 44%,#000 10%,transparent 100%),
+    radial-gradient(ellipse at 53% 47%,#010509ed,transparent 68%);
+}
+.assembly-layer {
+  position:absolute; object-fit:fill; pointer-events:none;
+  --occlusion:drop-shadow(1px 3px 2px #01050bd9) drop-shadow(3px 6px 5px #01050b80);
+  filter:var(--occlusion);
+}
+.armor-engine { width:57%; height:46%; left:21.5%; top:1%; }
+.armor-chest { width:41%; height:39%; left:29.5%; top:15%; }
+.armor-head { width:16%; height:13%; left:42%; top:5%; }
+.armor-rightArm,.armor-leftArm { width:23%; height:47%; top:14%; }
+.armor-rightArm { left:10%; transform:rotate(5deg); }
+.armor-leftArm { right:10%; transform:rotate(-5deg); }
+.armor-rightLeg,.armor-leftLeg { width:20%; height:54%; top:43%; }
+.armor-rightLeg { left:24%; transform:rotate(6deg); }
+.armor-leftLeg { right:24%; transform:rotate(-6deg); }
+.assembly-layer.focused {
+  filter:brightness(1.12) drop-shadow(0 0 5px var(--mech-accent)) var(--occlusion);
+}
+
+/* Equipment workbench */
+.hangar-view .heading-actions .ghost-button { display:inline-flex; color:#98edff; border-color:#42829b; }
+.hangar-view .slot-copy small,.hangar-view .micro-label { color:#c2d5e6; font-size:12px; }
+.fit-heading,.fit-slot,.fit-choices { display:flex; align-items:center; gap:12px; }
+.fit-heading { margin:0 0 18px; }
+.fit-heading h1 { font-size:26px; margin:0; margin-right:auto; }
+.fit-heading span,.fit-details small,.fit-slot small,.fit-model h3 span { color:#b1c8da; font-size:13px; }
+.fit-grid { display:grid; grid-template-columns: minmax(184px,23%) 1fr minmax(270px,30%); gap:14px; }
+.fit-grid>.panel { padding:18px; min-width:0; }
+.fit-grid h3 { margin:0; font-size:17px; }
+.fit-slots,.fit-details,.fit-model { display:flex; flex-direction:column; gap:10px; }
+.fit-slot { background:#122131; color:#eef8ff; border:1px solid transparent; padding:5px 10px; flex:1; font-size:15px; }
+.fit-slot img { width:34px; height:40px; object-fit:contain; }
+.fit-slot small { margin-left:auto; }
+.fit-slot:hover,.fit-slot[aria-pressed=true] { border-color:#57dcff; background:#123a50; color:#7aecff; }
+.fit-model .mech-stage { flex:1; min-height:0; height:auto; }
+.fit-model .mech-model { width:100%; height:96%; bottom:2%; transform:translateX(-50%); }
+.fit-model .mech-readout { display:none; }
+.fit-model h3 { text-align:center; }
+.fit-choices { justify-content:space-evenly; color:#b9cfdf; font-size:14px; }
+.fit-choices div { text-align:center; flex:1; background:#081420; padding:9px; }
+.fit-choices img { width:100%; height:76px; object-fit:contain; display:block; margin-bottom:6px; }
+.fit-choices div:last-child,.fit-stats strong { color:#6fe2ff; }
+.fit-stats>div { display:grid; grid-template-columns:1.25fr 1fr 1fr; padding:9px 0; font-size:14px; border-bottom:1px solid #263747; font-variant-numeric:tabular-nums; }
+.fit-stats>div:first-child,.fit-stats span { color:#b5cbdb; }
+.fit-stats b,.fit-stats strong { text-align:right; }
+.fit-details small { text-align:center; }
+@media(min-width:641px) and (max-width:1180px) {
+  .sidebar .nav-item { flex-direction:column; gap:4px; padding:8px 0; }
+  .sidebar .nav-item span:nth-child(2) { display:block; font-size:10px; }
+  .fit-grid { grid-template-columns:158px 1fr 230px; gap:8px; }
+  .fit-grid>.panel { padding:10px; }
+  .fit-slot { gap:5px; padding:3px; font-size:13px; }
+  .fit-slot img { width:26px; }
+}
+@media(max-width:640px), (max-width:760px) and (min-height:551px) {
+  .fit-heading { gap:6px; margin-bottom:10px; }
+  .fit-heading span { display:none; }
+  .fit-heading h1 { font-size:17px; }
+  .fit-heading button { padding:8px; font-size:12px; }
+  .fit-grid { grid-template-columns:1fr 1.25fr; gap:6px; }
+  .fit-grid>.panel { padding:8px; gap:6px; }
+  .fit-grid h3 { font-size:13px; }
+  .fit-slots { grid-column:1/-1; display:grid; grid-template-columns:repeat(7,1fr); }
+  .fit-slots h3 { grid-column:1/-1; }
+  .fit-slot { flex-direction:column; padding:5px 0; gap:3px; font-size:12px; }
+  .fit-slot:last-child b { font-size:10px; }
+  .fit-slot img { width:24px; height:28px; }
+  .fit-slot small,.fit-details small,.fit-model h3 span { font-size:10px; margin:auto; }
+  .fit-model h3 span { display:block; }
+  .fit-details button { padding:8px 2px; font-size:12px; }
+  .fit-choices { gap:3px; font-size:12px; }
+  .fit-choices div { padding:4px; }
+  .fit-choices img { height:44px; }
+  .fit-stats>div { font-size:11px; padding:6px 0; }
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:641px) {
+  .main-content:has(.customize-view) .topbar,.fit-heading span,.fit-details small,.fit-slot img { display:none; }
+  .page-content:has(.customize-view) { padding:6px 12px; }
+  .fit-heading { margin-bottom:6px; }
+  .fit-heading h1 { font-size:18px; }
+  .fit-grid { grid-template-columns:135px 1fr 230px; }
+  .fit-grid>.panel { padding:7px; gap:4px; }
+  .fit-grid h3 { font-size:14px; }
+  .fit-choices img { height:36px; margin:0; }
+  .fit-choices div { padding:2px; font-size:12px; }
+  .fit-stats>div { padding:4px 0; font-size:12px; }
+  .fit-details button,.fit-heading button { padding:7px; min-height:32px; font-size:12px; }
+}
+
+/* Real-time battle */
+body:has(.arena) :is(.sidebar,.topbar,.toast) { display:none; }
+body:has(.arena) :is(.main-content,.page-content) { padding:0; margin:0; width:100%; max-width:none; transform:none; }
+.arena {
+  position:fixed; inset:0; z-index:100; display:grid; grid-template-rows:auto auto 1fr auto;
+  height:100dvh; color:#f4fbff; background:linear-gradient(#041123dd,transparent 48%,#040c18dd),var(--field) center/cover #081420;
+  padding:clamp(10px,2vh,24px) 4vw; font-size:clamp(12px,1.25vw,18px);
+}
+.arena header,.charge,.moves,.duel-hud { display:flex; gap:1vw; align-items:center; }
+.arena header { justify-content:space-between; }
+.arena header strong { margin:auto; font:700 clamp(19px,4vh,36px) monospace; }
+.arena button { border:1px solid #79adc877; background:#0a182bee; color:#eee; padding:9px 15px; border-radius:6px; touch-action:manipulation; }
+.duel-hud { gap:7vw; padding:1vh 0; }
+.duel-hud>div { flex:1; min-width:0; text-shadow:0 1px 3px black; }
+.duel-hud b { float:right; }
+.arena progress { width:100%; display:block; margin-top:5px; height:clamp(7px,1.5vh,14px); appearance:none; border:0; background:#172739; }
+.arena progress::-webkit-progress-bar { background:#172739; }
+.arena progress::-webkit-progress-value { background:#38e3ff;  }
+.arena #shell::-webkit-progress-value { background:#ff6257; }
+.arena #capacitor::-webkit-progress-value { background:#ffca55; }
+.duel-field { position:relative; min-height:0; }
+.fighter { position:absolute; bottom:2%; left:1%; width:41%; height:82%; filter:drop-shadow(0 10px 7px #060b10bb); }
+#beast { left:auto; right:0; width:48%; }
+#beast img { width:100%; height:100%; object-fit:contain; }
+#pilot .mech-stage,#pilot .mech-model { position:absolute; inset:0; width:100%; height:100%; min-height:0; transform:none; background:none; }
+#pilot .mech-stage>:not(.mech-model) { display:none; }
+#signal,#impact { position:absolute; width:max-content; max-width:100%; left:50%; translate:-50% 0; font-weight:800; }
+#signal { top:1%; background:#05101bea; padding:7px 16px; color:#84edff; border:1px solid currentColor; border-radius:4px; }
+#signal.danger { background:#871d20; color:white; box-shadow:0 0 24px #f44a; }
+#impact { top:45%; font-size:clamp(25px,4vw,58px); color:#ffdb74; text-shadow:0 3px 6px #000; }
+.arena footer { width:min(100%,850px); margin:auto; }
+.charge { margin-bottom:1vh; white-space:nowrap; }
+.charge progress { flex:1; margin:0; }
+.moves button { flex:1; font-size:clamp(15px,1.5vw,22px); font-weight:bold; border-color:#4edcff; background:linear-gradient(#174365,#091830); }
+.moves button:nth-child(2) { color:#ffd476; border-color:#ffd476; }
+.moves button:disabled { opacity:.55; filter:grayscale(1); }
+.moves button:enabled:active { background:#258eaf; }
+.moves small { display:block; font-size:12px; margin-top:3px; }
+.moves kbd { margin-right:8px; font-size:12px; }
+#timeout:not([hidden]) { position:absolute; inset:0; background:#030b19e8; display:grid; place-content:center; gap:15px; text-align:center; }
+@media(max-width:600px) {
+ .moves kbd { display:none; }
+ .arena button { padding:10px 5px; }
+ .duel-hud b { float:none; display:block; }
+ .fighter,#beast { width:50%; height:100%; bottom:0; }
+ .duel-field { background:radial-gradient(ellipse at 50% 70%,#01091388,transparent 62%); }
+ #signal { top:12%; }
+}
+@media(max-height:500px) {
+ .arena { padding:5px 3vw; }
+ .arena button { padding:5px 10px; }
+ #signal { padding:3px 8px; }
+}
+.tracer {
+  position:absolute; width:9%; pointer-events:none; background:white; border-radius:50%;
+  box-shadow:0 0 5px 3px currentColor,0 0 22px 6px currentColor;
+}
+
+.arena { user-select:none; touch-action:none; }
+.duel-field { overflow:hidden; cursor:move; touch-action:none; }
+.duel-field img { pointer-events:none; }
+.duel-field .fighter { translate:-50% -50%; width:23%; height:34%; bottom:auto; }
+.duel-field #beast { left:81%; right:auto; width:33%; height:55%; }
+#pilot.shielded { border-radius:50%; background:#36e2ff40; box-shadow:0 0 18px #69efff,inset 0 0 15px #6ef; }
+#pilot.dashing { opacity:.7; filter:drop-shadow(0 0 12px #0cf) brightness(2); }
+#sight { position:absolute; left:0; width:80%; border-top:2px dashed #ff7558; box-shadow:0 0 8px red; }
+#sight.laser { height:18%; translate:0 -50%; border-block:2px solid #fb584a; background:#ff231844; }
+#sight.firing { background:#fff1d5; box-shadow:0 0 22px 8px #ff451b; }
+.plasma { position:absolute; width:clamp(12px,2vw,26px); aspect-ratio:1; translate:-50% -50%; border-radius:50%; background:#fff7bc; border:3px solid #ff6224; box-shadow:0 0 12px 5px #ff3400; }
+.hit-number { position:absolute; translate:-50% -50%; text-shadow:0 2px 4px black; font-size:clamp(17px,2.4vw,34px); }
+#signal { top:0; font-size:clamp(11px,1.1vw,16px); padding:4px 9px; }
+.moves button { touch-action:none; }
+@media(orientation:portrait) {
+ .duel-field .fighter { width:29%; }
+ .duel-field #beast { width:39%; }
+ .moves button { font-size:13px; }
+}
+#rays { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke:#ff6a46; stroke-width:2; stroke-dasharray:9 5; filter:drop-shadow(0 0 3px #f30); }
+#pilot .mech-stage::before,#pilot .mech-stage::after { display:none; }
+#pilot .mech-model::after { content:""; position:absolute; width:25%; height:12%; bottom:-5%; left:37.5%; background:radial-gradient(ellipse,#bfffff,#47ddff77,transparent 70%); filter:blur(3px); }
+
+#flight { display:block; width:100%; height:100%; position:absolute; inset:0; }
+.altitude { position:absolute; bottom:4%; right:1%; display:grid; gap:7px; }
+.altitude button { touch-action:none; padding:12px; border-color:#72d9ff; }
+.altitude button:active { background:#1a7788; }
+.flight-info { position:absolute; bottom:3%; left:1%; padding:6px; background:#08131cd9; color:#a4f8ff; font:700 13px monospace; }
+.lock-on { position:absolute; top:50%; left:50%; translate:-50% -50%; width:clamp(42px,10vh,108px); aspect-ratio:1; border-radius:50%; border:2px dashed #ffbc5b; box-shadow:0 0 5px #482000; pointer-events:none; }
+@media(max-width:600px){ .altitude button { font-size:12px; } .flight-info { font-size:11px; } }
+.arena { padding-inline:0; background:linear-gradient(#0c223ec9,transparent 49%,#070f1c),var(--field) center top/cover; }
+.arena header,.arena .duel-hud { padding-inline:4vw; }
+.arena footer { width:min(92%,850px); padding-top:1vh; }
+.arena .duel-field { background:transparent; }
+#flight { mask-image:linear-gradient(transparent,#000 9%,#000 94%,transparent); }
+#signal { pointer-events:none; }
+
+/* Independent thruster reserve and two-thumb flight controls. */
+#fuel::-webkit-progress-value { background:#53f2bb; }
+.depleted #fuel::-webkit-progress-value { background:#ff6849; }
+.depleted #fuel-label { color:#ff9472; }
+.depleted [data-lift=r] { opacity:.45; }
+#stick { display:none; }
+.arena:not(.touch-pilot) .duel-field { cursor:crosshair; }
+.arena .altitude kbd { font:inherit; }
+.arena.touch-pilot { --pad:clamp(44px,12dvh,68px); }
+.touch-pilot .duel-field { position:static; }
+.arena.touch-pilot { grid-template-rows:auto auto 1fr auto; isolation:isolate; }
+.touch-pilot #flight { z-index:-1; mask-image:none; }
+.touch-pilot header,.touch-pilot .duel-hud { background:#041423ab; }
+.touch-pilot .duel-hud { padding-bottom:6px; }
+.touch-pilot #signal { top:clamp(77px,14vh,116px); }
+.touch-pilot .flight-info { bottom:12%; left:50%; translate:-50% 0; font-size:11px; }
+.touch-pilot .charge { font-size:12px; background:#061523cc; padding:5px 10px; border-radius:9px; }
+.touch-pilot .moves kbd,.touch-pilot .altitude kbd,.touch-pilot .moves small { display:none; }
+.touch-pilot .moves button,.touch-pilot .altitude button {
+  position:absolute; width:var(--pad); height:var(--pad); padding:0; border-radius:50%; font-size:12px;
+  display:grid; place-content:center; background:#061831b8; border:1px solid #e0faffaa;
+  box-shadow:0 0 0 3px #09132066,inset 0 0 16px #b7e3ff33; }
+.touch-pilot .moves button:active,.touch-pilot .altitude button:active { background:#246ca3; }
+.touch-pilot .moves [data-action=attack] {
+  right:calc(4vw + var(--pad)*.82); bottom:calc(12% + var(--pad)*.78);
+  width:calc(var(--pad)*1.38); height:calc(var(--pad)*1.38); font-size:16px;
+  background:#9e431bcc; border:2px solid #ffc380; }
+.touch-pilot .moves [data-action=burst] { right:4vw; bottom:calc(12% + var(--pad)*2.13); }
+.touch-pilot .moves [data-action=boost] { right:4vw; bottom:12%; font-size:10px; }
+.touch-pilot .moves [data-action=guard] { right:calc(4vw + var(--pad)*2.1); bottom:12%; }
+.touch-pilot .altitude { position:static; }
+.touch-pilot [data-lift=r] { right:calc(4vw + var(--pad)*1.65); bottom:calc(12% + var(--pad)*2.34); }
+.touch-pilot [data-lift=f] { right:calc(4vw + var(--pad)*2.65); bottom:calc(12% + var(--pad)*1.26); }
+.touch-pilot #stick {
+  display:grid; place-items:center; position:absolute; bottom:14%; left:5vw;
+  width:calc(var(--pad)*2.45); aspect-ratio:1; border-radius:50%;
+  border:2px solid #cceaff9c; background:radial-gradient(circle,#7fabc544 37%,#07182988 38%); }
+#stick i { width:42%; aspect-ratio:1; border-radius:50%; border:2px solid #cfefff; background:#80cbff85; }
+.touch-pilot #timeout:not([hidden]) { z-index:5; }
+@media(orientation:portrait) {
+  .arena.touch-pilot { --pad:clamp(40px,12.5vw,60px); }
+  .touch-pilot #signal { top:132px; }
+  .touch-pilot .flight-info { bottom:6%; }
+}
+@media(orientation:portrait) {
+  .touch-pilot #stick { bottom:10%; }
+}
+@media(orientation:landscape) and (max-height:500px) {
+  .fit-details:has(.fit-stats>div:nth-child(6)) .fit-stats>div { padding:1px 0; }
+}
+
+#camera-mode { color:#88eaff; border-color:#48b5df; }
+.free-view #camera-mode { color:#ffcc68; border-color:#ffcc68; }
+.arena.free-view .lock-on { width:22px; border:2px solid white; box-shadow:0 0 3px black; }
+.free-view .lock-on::before { content:""; position:absolute; inset:7px; background:white; border-radius:50%; }
+#bearing { position:absolute; translate:-50% -50%; font: bold 28px sans-serif; color:#ffb04a; text-shadow:0 0 8px #b31e00; pointer-events:none; }
+#bearing[hidden] { display:none; }
+.touch-pilot .altitude,.touch-pilot .moves { z-index:2; }
+@media(max-width:540px) {
+  .arena header>b { display:none; }
+  .arena header button { font-size:12px; padding:8px; }
+}
+.arena:not(.touch-pilot) {
+  background:linear-gradient(#0b1727,#253446 30%,#212a34 70%,#080f19);
+}
+.arena:not(.touch-pilot) #flight { mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent); }
+
+/* Keep the battlefield visible behind the instruments. */
+.arena:not(.touch-pilot) { isolation:isolate; }
+.arena:not(.touch-pilot) .duel-field { position:static; }
+.arena:not(.touch-pilot) #flight { mask-image:none; z-index:-1; }
+.arena::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:linear-gradient(#030812cf,transparent 21%,transparent 78%,#030a1499),
+    radial-gradient(ellipse at center,transparent 48%,#040b184d);
+}
+.arena header,.arena .duel-hud,.arena footer { z-index:1; }
+.arena header { background:transparent; font-size:14px; }
+.arena .duel-hud { background:transparent; text-shadow:0 1px 4px #000; }
+.arena .duel-hud>div { padding:6px 11px 9px; background:linear-gradient(105deg,#07111fd6,#14243766); border-left:2px solid #8ce7ff; }
+.arena .duel-hud>div+div { border-left-color:#ff7c72; }
+.arena .duel-hud progress { height:7px; }
+.arena header button { background:#041221a8; border-radius:3px; }
+.arena #signal { top:clamp(120px,16vh,176px); background:#061422a6; border:0; }
+.arena #signal.danger { background:#872519e6; }
+.arena .lock-on { border:1px dashed #b7efff9e; width:7vh; }
+.arena.free-view .lock-on { width:22px; border:2px solid white; }
+.arena:not(.touch-pilot) .flight-info { bottom:15%; }
+.arena:not(.touch-pilot) .altitude { bottom:14%; }
+.arena:not(.touch-pilot) footer { max-width:660px; }
+.arena:not(.touch-pilot) .moves button { font-size:15px; background:#061323ca; border-color:#8fc5de88; }
+.arena:not(.touch-pilot) .charge { font-size:14px; text-shadow:1px 1px 4px #000; }
+.arena:not(.touch-pilot) .charge progress { height:7px; }
+.arena #timeout { z-index:6; }
+@media(max-height:510px) {
+ .arena #signal { top:78px; }
+ .arena .duel-hud>div { padding:2px 6px; }
+ .arena:not(.touch-pilot) .flight-info { bottom:22%; }
+ .arena:not(.touch-pilot) .altitude { bottom:24%; }
+}
+.arena.touch-pilot #timeout:not([hidden]) { z-index:7; }
+.arena .hit-number { pointer-events:none; }
+@media(orientation:portrait) {
+ .arena #signal { top:138px; }
+ .arena:not(.touch-pilot) .moves button { font-size:12px; }
+}
+@media(min-width:1000px) {
+  .arena:not(.touch-pilot) footer { margin-right:12vw; }
+}

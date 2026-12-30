@@ -1,7 +1,7 @@
 const ASSET_ROOT = './public/assets/HYDRA_画像素材_v1.0/public/assets';
-const asset = (relativePath) => encodeURI(`${ASSET_ROOT}/${relativePath}`);
+const asset = (relativePath) => new URL(`${ASSET_ROOT}/${relativePath}`, document.baseURI).href;
 
-const PARTS = [
+const BASE_PARTS = [
   { slot: 'head', label: '頭部', name: 'Aegis Crown', code: 'H-07 / SENSOR', rarity: 'SSR', score: 88, hp: 620, weight: '1.4 t', ability: '広域索敵リンク', accent: '#52d8ff', image: asset('parts/head/aegis_crown.png') },
   { slot: 'chest', label: '胸部', name: 'Bastion Core', code: 'C-12 / ARMOR', rarity: 'SSR', score: 94, hp: 1240, weight: '8.8 t', ability: '衝撃吸収装甲', accent: '#ffb84d', image: asset('parts/chest/bastion_core.png') },
   { slot: 'rightArm', label: '右腕', name: 'Ion Fist Mk.II', code: 'R-03 / WEAPON', rarity: 'SR', score: 78, hp: 570, weight: '3.2 t', ability: '帯電打撃', accent: '#b783ff', image: asset('parts/right_arm/ion_fist_mk2.png') },
@@ -72,6 +72,23 @@ function syncJobs() {
 }
 
 restoreState();
+state.heavySlots = BASE_PARTS.filter(({slot}) =>
+  Array.isArray(state.heavySlots) && state.heavySlots.includes(slot)
+).map(({slot}) => slot);
+
+function assemblyImage(slot) {
+  return './public/assembly/' + slot + (state.heavySlots.includes(slot) ? '-heavy' : '') + '.webp';
+}
+
+function equippedParts() {
+  return BASE_PARTS.map(base => {
+    const image = assemblyImage(base.slot);
+    if (!state.heavySlots.includes(base.slot)) return { ...base, image };
+    return { ...base, image, name: base.name + ' / 重装', score: base.score + 3,
+      hp: base.hp + 120, weight: (parseFloat(base.weight) + 0.6).toFixed(1) + ' t' };
+  });
+}
+let PARTS = equippedParts();
 state.damage = state.damage || {};
 state.partLevels = state.partLevels || { head: 8, chest: 10, rightArm: 7, leftArm: 9, rightLeg: 8, leftLeg: 8, engine: 10 };
 const previewView = new URLSearchParams(window.location.search).get('view');
@@ -102,7 +119,9 @@ function mechMarkup(size = 'large') {
   return `<div class="mech-stage mech-${size}" style="--mech-accent:${state.selectedColor}">
     <div class="scan-lines"></div><div class="mech-grid"></div><div class="target-ring"></div>
     <div class="mech-aura"></div>
-    <div class="mech-model" aria-label="H.Y.D.R.A 01 機体プレビュー"><img class="mech-rendered" src="${asset('robots/aegis01_full.png')}" alt="H.Y.D.R.A 01 AEGIS" /></div>
+    <div class="mech-model" aria-label="H.Y.D.R.A 01 機体プレビュー"><div class="armor-frame">${['engine','rightLeg','leftLeg','rightArm','leftArm','chest','head'].map(slot =>
+      `<img class="assembly-layer armor-${slot} ${size === 'medium' && slot === state.selectedSlot ? 'focused' : ''}" src="${assemblyImage(slot)}" alt="${part(slot).label}" />`
+    ).join('')}</div></div>
     <div class="mech-readout readout-a">SYS / NOMINAL</div><div class="mech-readout readout-b">CORE 98.4%</div>
   </div>`;
 }
@@ -122,24 +141,24 @@ function renderHangar() {
   const totalScore = PARTS.reduce((sum, item) => sum + item.score, 0);
   return `<section class="view hangar-view" style="--screen-bg:url('${asset('backgrounds/hangar_background.webp')}')">
     <div class="page-heading">
-      <div><p class="eyebrow cyan">OPERATIONS / HANGAR 01</p><h1>格納庫 <span>//</span> AEGIS</h1><p class="subheading">機体の状態を確認し、次の防衛任務へ出撃します。</p></div>
-      <div class="heading-actions"><button class="ghost-button" data-action="customize">機体を調整 <span>↗</span></button><button class="primary-button launch-button" data-action="launch"><span>▶</span> 出撃準備</button></div>
+      <div><p class="eyebrow cyan">OPERATIONS / HANGAR 01</p><h1>格納庫 <span>//</span> AEGIS</h1><p class="subheading">装備を変更するか、出撃準備から任務を選びます。</p></div>
+      <div class="heading-actions"><button class="ghost-button" data-action="customize">パーツ交換</button><button class="primary-button launch-button" data-action="launch"><span>▶</span> 出撃準備</button></div>
     </div>
 
     <div class="hangar-layout">
       <article class="panel mech-panel">
-        <div class="panel-top"><div><span class="section-label">ACTIVE UNIT</span><h2>${state.mechName}</h2></div><div class="unit-status"><span class="status-dot"></span>READY</div></div>
+        <div class="panel-top"><div><span class="section-label">ACTIVE UNIT</span><h2>${state.mechName}</h2></div><div class="unit-status"><span class="status-dot"></span>${state.damage.rightArm ? '右腕損傷' : '出撃可能'}</div></div>
         ${mechMarkup('large')}
-        <div class="mech-footer"><div><span class="micro-label">FRAME INTEGRITY</span><strong>98.4<span>%</span></strong></div><div><span class="micro-label">MASS</span><strong>42.8<span> t</span></strong></div><div><span class="micro-label">OUTPUT</span><strong>8,420<span> kW</span></strong></div><button class="round-control" data-action="customize">↗</button></div>
+        <div class="mech-footer"><div><span class="micro-label">機体耐久率</span><strong>98.4<span>%</span></strong></div><div><span class="micro-label">総重量</span><strong>${(42.8 + state.heavySlots.length * 0.6).toFixed(1)}<span> t</span></strong></div><div><span class="micro-label">出力</span><strong>8,420<span> kW</span></strong></div><button class="round-control" aria-label="パーツ交換" data-action="customize">↗</button></div>
       </article>
 
       <aside class="right-stack">
         <article class="panel system-panel"><div class="panel-title"><div><span class="section-label">SYSTEM OVERVIEW</span><h3>機体パラメータ</h3></div><span class="rank-chip">RANK ${state.rank}</span></div>
-          <div class="level-progress"><div><span>OPERATOR LEVEL</span><b>${state.xp}<em>/100 XP</em></b></div><div class="progress-track"><i style="width:${state.xp}%"></i></div></div>
-          ${statBar('総合戦闘力', totalScore, 84, 'blue')}${statBar('装甲耐久', '7,080', 76, 'gold')}${statBar('機動性能', '82', 62, 'purple')}
-          <div class="system-alert"><span>!</span><div><b>出撃準備完了</b><small>全パーツが正常に稼働しています。</small></div></div>
+          <div class="level-progress"><div><span>獲得経験値</span><b>${state.xp}<em>/100 XP</em></b></div><div class="progress-track"><i style="width:${state.xp}%"></i></div></div>
+          ${statBar('総合戦闘力', totalScore, 84, 'blue')}${statBar('装甲耐久', (7080 + state.heavySlots.length * 120).toLocaleString(), 76, 'gold')}${statBar('機動性能', '82', 62, 'purple')}
+          <div class="system-alert"><span>!</span><div>${state.damage.rightArm ? '<button class="text-button" data-action="maintenance">右腕が損傷中です。整備へ ›</button>' : '<b>全7部位を装着済み</b><small>下の装備パーツから交換できます。</small>'}</div></div>
         </article>
-        <article class="panel loadout-panel"><div class="panel-title"><div><span class="section-label">SEVEN-PART LOADOUT</span><h3>装備パーツ</h3></div><button class="text-button" data-action="customize">管理 <span>›</span></button></div><div class="slot-list">${slotRows()}</div></article>
+        <article class="panel loadout-panel"><div class="panel-title"><div><span class="section-label">SEVEN-PART LOADOUT</span><h3>装備パーツ</h3></div><button class="text-button" data-action="customize">交換する <span>›</span></button></div><div class="slot-list">${slotRows()}</div></article>
       </aside>
     </div>
 
@@ -149,12 +168,52 @@ function renderHangar() {
 
 function renderCustomize() {
   const current = part(state.selectedSlot);
-  const candidates = PARTS.filter((item) => item.slot === state.selectedSlot);
-  return `<section class="view customize-view" style="--screen-bg:url('${asset('backgrounds/hangar_background.webp')}')"><div class="page-heading"><div><p class="eyebrow cyan">CONFIGURATION / LOADOUT</p><h1>機体構成 <span>//</span> 7-PART SYSTEM</h1><p class="subheading">パーツ単位で外見と性能を組み替えます。左右の装備は独立しています。</p></div><button class="ghost-button" data-action="hangar">← 格納庫へ戻る</button></div>
-    <div class="customize-layout"><aside class="panel part-selector"><div class="panel-title"><div><span class="section-label">HARDPOINTS</span><h3>装備スロット</h3></div><span class="muted">7 / 7</span></div>${slotRows()}<div class="selector-note"><span>i</span><p>各スロットを選択すると、候補パーツと性能差分を確認できます。</p></div></aside>
-      <article class="panel preview-panel"><div class="panel-top"><div><span class="section-label">LIVE PREVIEW</span><h2>${current.label} / ${current.name}</h2></div><span class="rarity-tag ${rarityClass(current.rarity)}">${current.rarity}</span></div>${mechMarkup('medium')}<div class="preview-caption"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><span>リアルタイム外見プレビュー</span><span class="preview-code">MODEL / AEGIS-01</span></div></article>
-      <aside class="panel detail-panel"><div class="panel-title"><div><span class="section-label">PART DETAILS</span><h3>${current.label}</h3></div><span class="part-code">${current.code}</span></div><div class="part-hero ${rarityClass(current.rarity)}"><span class="part-glyph"><img src="${current.image}" alt="${current.name}" /></span><div><small>${current.rarity} / CANDIDATE</small><strong>${current.name}</strong></div></div><div class="detail-stats">${statBar('耐久値', current.hp.toLocaleString(), 78, 'gold')}${statBar('装備重量', current.weight, 48, 'purple')}${statBar('戦闘スコア', current.score, current.score, 'blue')}</div><div class="ability-block"><span>ABILITY</span><strong>${current.ability}</strong><p>戦闘中の機体挙動に影響する固有能力。</p></div><div class="detail-actions"><button class="primary-button wide" data-action="equip">このパーツを装着</button><button class="secondary-button wide" data-action="notify">強化メニューを開く</button></div></aside></div>
-    <div class="color-strip panel"><div><span class="section-label">IDENTITY COLOR</span><strong>発光カラー</strong><small>機体コアとHUDアクセントに反映</small></div><div class="color-swatches"><button class="swatch cyan-swatch ${state.selectedColor === '#52d8ff' ? 'active' : ''}" data-action="color" data-color="#52d8ff"></button><button class="swatch gold-swatch ${state.selectedColor === '#ffb84d' ? 'active' : ''}" data-action="color" data-color="#ffb84d"></button><button class="swatch purple-swatch ${state.selectedColor === '#b783ff' ? 'active' : ''}" data-action="color" data-color="#b783ff"></button><button class="swatch red-swatch ${state.selectedColor === '#ff647c' ? 'active' : ''}" data-action="color" data-color="#ff647c"></button></div><button class="ghost-button small" data-action="notify">命名・エンブレム設定 <span>↗</span></button></div></section>`;
+  const heavy = state.heavySlots.includes(current.slot);
+  const base = BASE_PARTS.find(item => item.slot === current.slot);
+  const next = heavy ? '標準型' : '重装型';
+  const change = heavy ? -1 : 1;
+  const compare = (label, value, delta, unit = '') =>
+    `<div><span>${label}</span><b>${value}${unit}</b><strong>${+(value + delta * change).toFixed(1)}${unit}</strong></div>`;
+  return `<section class="view customize-view" style="--screen-bg:url('${asset('backgrounds/hangar_background.webp')}')">
+    <header class="fit-heading">
+      <h1>パーツ交換</h1><span>変更は自動保存されます</span>
+      <button class="ghost-button" data-action="hangar">格納庫へ</button>
+      <button class="primary-button" data-action="launch">出撃準備 ▶</button>
+    </header>
+    <div class="fit-grid">
+      <section class="panel fit-slots">
+        <h3>① 部位を選ぶ</h3>
+        ${PARTS.map(item => `<button class="fit-slot" data-action="select-slot" data-slot="${item.slot}" aria-pressed="${item.slot === current.slot}">
+          <img src="${item.image}" alt=""><b>${item.label}</b>
+          <small>${state.heavySlots.includes(item.slot) ? '重装型' : '標準型'}</small>
+        </button>`).join('')}
+      </section>
+      <article class="panel fit-model">
+        <h3>${current.label} <span>／ ${heavy ? '重装型' : '標準型'}を装着中</span></h3>
+        ${mechMarkup('medium')}
+      </article>
+      <section class="panel fit-details">
+        <h3>② ${current.label}を交換</h3>
+        <div class="fit-choices">
+          <div><img src="${current.image}" alt=""><b>${heavy ? '重装型' : '標準型'}</b></div>
+          <span>→</span>
+          <div><img src="./public/assembly/${current.slot}${heavy ? '' : '-heavy'}.webp" alt=""><b>${next}</b></div>
+        </div>
+        <div class="fit-stats">
+          <div><span>性能</span><b>装着中</b><strong>交換後</strong></div>
+          ${compare('攻撃補正', heavy ? 1 : 0, 1)}
+          ${compare('耐久値', current.hp, 120)}
+          ${compare('重量', parseFloat(current.weight), 0.6, ' t')}
+          ${compare('戦闘スコア', current.score, 3)}
+          ${current.slot==='engine' ? ['capacity','speed','regen'].map((key,i) =>
+            `<div><span>${['BT容量','噴射 m/s','回復 /秒'][i]}</span><b>${engines[+heavy][key]}</b><strong>${engines[+!heavy][key]}</strong></div>`).join('') : ''}
+        </div>
+        <button class="primary-button wide" data-action="equip">${current.label}に${next}を装着</button>
+        <button class="secondary-button wide" data-action="maintenance">この部位を整備・強化</button>
+        <small>${base.name} ・ ${current.rarity} ・ ${current.ability}</small>
+      </section>
+    </div>
+    <div class="color-strip panel"><div><span class="section-label">IDENTITY COLOR</span><strong>発光カラー</strong><small>選択中の部位の光を変更</small></div><div class="color-swatches"><button aria-label="青" class="swatch cyan-swatch ${state.selectedColor === '#52d8ff' ? 'active' : ''}" data-action="color" data-color="#52d8ff"></button><button aria-label="金" class="swatch gold-swatch ${state.selectedColor === '#ffb84d' ? 'active' : ''}" data-action="color" data-color="#ffb84d"></button><button aria-label="紫" class="swatch purple-swatch ${state.selectedColor === '#b783ff' ? 'active' : ''}" data-action="color" data-color="#b783ff"></button><button aria-label="赤" class="swatch red-swatch ${state.selectedColor === '#ff647c' ? 'active' : ''}" data-action="color" data-color="#ff647c"></button></div></div></section>`;
 }
 
 function renderGacha() {
@@ -176,18 +235,16 @@ function renderMaintenance() {
 }
 
 function renderSortie() {
-  return `<section class="view sortie-view"><div class="page-heading"><div><p class="eyebrow red">OPERATIONS / SORTIE CONTROL</p><h1>出撃準備 <span>//</span> SELECT MISSION</h1><p class="subheading">任務種別を選択し、装備検査を通過して戦闘へ進みます。</p></div><button class="ghost-button" data-action="customize">装備を確認 <span>↗</span></button></div><div class="sortie-layout"><article class="panel sortie-map" style="--screen-bg:url('${asset('backgrounds/dust_basin.webp')}')"><div class="map-noise"></div><div class="map-radar"></div><div class="map-copy"><span class="section-label">CURRENT THEATRE / REGION 07</span><h2>DUST BASIN</h2><p>資源採掘跡地に発生した未知の反応。訓練用ターゲットを投入し、現在の機体出力を確認します。</p><div class="map-stats"><span><b>01</b> HOSTILE</span><span><b>LOW</b> THREAT</span><span><b>∞</b> NO REWARD</span></div></div><div class="map-corner">SIMULATION<br/>AUTHORIZED</div></article><div class="mission-cards"><button class="mission-card selected" style="--mission-card-bg:url('${asset('missions/training.webp')}')" data-action="start-training" data-mode="training"><span class="mission-icon blue">⊕</span><div><small>RECOMMENDED / 01</small><strong>模擬戦闘</strong><p>敵のいない訓練区域で操作・武装・損傷表示を確認します。</p><em>恒久損傷なし　報酬なし</em></div><b>›</b></button><button class="mission-card" style="--mission-card-bg:url('${asset('missions/story.webp')}')" data-action="start-training" data-mode="story"><span class="mission-icon gold">◈</span><div><small>STORY / CHAPTER 01</small><strong>侵入：平原迎撃</strong><p>鉱物捕食型の怪獣を討伐し、初回報酬を獲得します。</p><em>推奨ランク 10　報酬あり</em></div><b>›</b></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/coop.webp')}')"><span class="mission-icon purple">♙</span><div><small>CO-OP / 4 PLAYERS</small><strong>協力討伐</strong><p>最大4人で同一の怪獣を討伐します。</p><em>Phase 8でオンライン接続</em></div><span class="lock-label">LOCKED</span></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/pvp.webp')}')"><span class="mission-icon red">⚔</span><div><small>PVP / 1V1・2V2</small><strong>対戦</strong><p>ランクマッチとフレンドマッチを準備中です。</p><em>Phase 9でオンライン接続</em></div><span class="lock-label">LOCKED</span></button></div></div><div class="sortie-check panel"><span class="check-icon">✓</span><div><strong>出撃前検査：PASS</strong><p>7部位装備済み / エンジン出力正常 / 損傷パーツなし</p></div><span class="check-code">LOADOUT SNAPSHOT / V.01</span></div></section>`;
-}
-
-function renderBattle() {
-  return `<section class="view battle-view"><div class="battle-topline"><div><span class="eyebrow red">LIVE COMBAT / TRAINING SIMULATION</span><h1>訓練区域 07 <span>//</span> DUST BASIN</h1></div><div class="battle-time"><small>MISSION TIME</small><strong data-timer>${fmtTime(state.battle.timer)}</strong><button class="icon-button" data-action="hangar">×</button></div></div><div class="battle-stage"><div class="battle-sky" style="--battle-bg:url('${asset('backgrounds/battle_plains.webp')}')"><div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="dust"></div><div class="battle-grid"></div><div class="enemy-glow"></div><div class="enemy-model"><img class="enemy-rendered" src="${asset('monsters/ore_eater_type01.png')}" alt="ORE-EATER TYPE-01" /></div>${mechMarkup('battle')}</div><div class="enemy-hud"><div><span>HOSTILE / TRAINING TARGET</span><strong>ORE-EATER // TYPE-01</strong></div><div class="enemy-hp"><span>CORE INTEGRITY <b>${state.battle.enemyHp}%</b></span><div><i style="width:${state.battle.enemyHp}%"></i></div><small>WEAK POINT: CHEST / EXPOSED</small></div></div><div class="battle-vitals"><div class="vital-card"><span>UNIT</span><strong>HYDRA-01</strong><div class="vital-row"><b>HP</b><i><em style="width:84%"></em></i><b>84%</b></div><div class="vital-row"><b>EN</b><i><em class="energy" style="width:62%"></em></i><b>62%</b></div></div><div class="damage-map"><span>部位状態</span><div><i class="ok"></i><i class="ok"></i><i class="warn"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div><small>右腕系統 / 注意</small></div></div><div class="battle-log">${state.battle.log.slice(-3).map((line) => `<span><b>›</b>${line}</span>`).join('')}</div><div class="battle-controls"><div class="virtual-stick"><span></span><i>MOVE</i></div><div class="action-buttons"><button data-action="attack" class="attack-button"><span>◈</span><small>RIGHT ARM</small><b>ION FIST</b></button><button data-action="attack" class="attack-button alt"><span>╱</span><small>LEFT ARM</small><b>PLASMA EDGE</b></button><button data-action="guard" class="guard-button"><span>◇</span><small>DEFENSE</small></button><button data-action="boost" class="boost-button"><span>»</span><small>BOOST</small></button></div></div></div><div class="battle-foot"><span><i class="status-pulse"></i> SERVER AUTHORITY / 20HZ</span><span>SIMULATION DAMAGE IS NOT PERSISTED</span><button class="ghost-button small" data-action="hangar">戦闘を終了</button></div></section>`;
+  return `<section class="view sortie-view"><div class="page-heading"><div><p class="eyebrow red">OPERATIONS / SORTIE CONTROL</p><h1>出撃準備 <span>//</span> SELECT MISSION</h1><p class="subheading">任務種別を選択し、装備検査を通過して戦闘へ進みます。</p></div><button class="ghost-button" data-action="customize">装備を確認 <span>↗</span></button></div><div class="sortie-layout"><article class="panel sortie-map" style="--screen-bg:url('${asset('backgrounds/dust_basin.webp')}')"><div class="map-noise"></div><div class="map-radar"></div><div class="map-copy"><span class="section-label">CURRENT THEATRE / REGION 07</span><h2>DUST BASIN</h2><p>資源採掘跡地に発生した未知の反応。訓練用ターゲットを投入し、現在の機体出力を確認します。</p><div class="map-stats"><span><b>01</b> HOSTILE</span><span><b>LOW</b> THREAT</span><span><b>∞</b> SECONDS</span></div></div><div class="map-corner">SIMULATION<br/>AUTHORIZED</div></article><div class="mission-cards"><button class="mission-card selected" style="--mission-card-bg:url('${asset('missions/training.webp')}')" data-action="start-training" data-mode="training"><span class="mission-icon blue">⊕</span><div><small>RECOMMENDED / 01</small><strong>模擬戦闘</strong><p>敵をロックして旋回・上昇。赤い射線を避けて60秒以内に撃破！</p><em>損傷なし　勝利 +8 XP</em></div><b>›</b></button><button class="mission-card" style="--mission-card-bg:url('${asset('missions/story.webp')}')" data-action="start-training" data-mode="story"><span class="mission-icon gold">◈</span><div><small>STORY / CHAPTER 01</small><strong>侵入：平原迎撃</strong><p>鉱物捕食型の怪獣を討伐し、600コインと20 XPを獲得します。</p><em>推奨ランク 10　報酬あり</em></div><b>›</b></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/coop.webp')}')"><span class="mission-icon purple">♙</span><div><small>CO-OP / 4 PLAYERS</small><strong>協力討伐</strong><p>最大4人で同一の怪獣を討伐します。</p><em>Phase 8でオンライン接続</em></div><span class="lock-label">LOCKED</span></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/pvp.webp')}')"><span class="mission-icon red">⚔</span><div><small>PVP / 1V1・2V2</small><strong>対戦</strong><p>ランクマッチとフレンドマッチを準備中です。</p><em>Phase 9でオンライン接続</em></div><span class="lock-label">LOCKED</span></button></div></div><div class="sortie-check panel"><span class="check-icon">✓</span><div><strong>出撃前検査：PASS</strong><p>7部位装備済み / ${state.damage.rightArm ? '右腕損傷中' : '損傷なし'}</p></div><span class="check-code">LOADOUT SNAPSHOT / V.01</span></div></section>`;
 }
 
 function renderResult() {
+  const won = state.result.won !== false;
+  const summary = state.battle.maxHp ? `残りHP ${state.battle.hp} / ${state.battle.maxHp}　最大 ${state.battle.best} HIT` : '';
   const damageKeys = Object.keys(state.damage || {});
   const damageTitle = damageKeys.length ? 'RIGHT ARM / REPAIR REQUIRED' : 'ALL CLEAR';
-  const damageDetail = damageKeys.length ? '整備・強化で完全修理してください。' : '修理不要 / 訓練データ';
-  return `<section class="view result-view"><div class="result-header"><span class="eyebrow cyan">MISSION COMPLETE / RESULT CONFIRMED</span><h1>任務完了 <span>//</span> VICTORY</h1><p>ORE-EATER / TYPE-01 の炉心停止を確認しました。</p></div><div class="result-layout"><article class="panel result-hero"><div class="result-emblem">✓<span>CORE<br/>BREAK</span></div><div><span class="section-label">COMBAT SUMMARY</span><h2>${state.battle.mode === 'story' ? '侵入：平原迎撃' : '訓練区域 07 / 模擬戦闘'}</h2><p>${damageKeys.length ? '戦闘で右腕が完全破損しました。機体は修理後に再出撃できます。' : '機体は正常。シミュレーション上の損傷は永続データに反映されません。'}</p></div><div class="result-score"><small>RATING</small><strong>S</strong></div></article><div class="result-rewards"><div class="panel reward-card"><span class="reward-icon gold">◉</span><div><small>COIN REWARD</small><strong>+${state.result.coins.toLocaleString()}</strong><em>任務達成報酬</em></div></div><div class="panel reward-card"><span class="reward-icon blue">✦</span><div><small>OPERATOR XP</small><strong>+${state.result.xp} XP</strong><em>次のランクまで ${Math.max(0, 100 - state.xp)} XP</em></div></div><div class="panel reward-card"><span class="reward-icon purple">◇</span><div><small>DAMAGE REPORT</small><strong>${damageTitle}</strong><em>${damageDetail}</em></div></div></div></div><div class="result-actions"><button class="primary-button" data-action="hangar">格納庫へ戻る <span>↗</span></button><button class="ghost-button" data-action="sortie">もう一度出撃</button><button class="secondary-button" data-action="maintenance">整備画面へ</button></div></section>`;
+  const damageDetail = damageKeys.length ? '整備・強化で完全修理してください。' : '修理不要';
+  return `<section class="view result-view"><div class="result-header"><span class="eyebrow cyan">MISSION RESULT</span><h1>${won ? '任務完了 // VICTORY' : '任務失敗 // DEFEAT'}</h1><p>${won ? '敵の炉心を破壊しました。' : state.battle.hp ? '時間切れ' : '機体停止'}　${summary}</p></div><div class="result-layout"><article class="panel result-hero"><div class="result-emblem">${won ? '✓' : '×'}</div><div><span class="section-label">COMBAT SUMMARY</span><h2>${state.battle.mode === 'story' ? '侵入：平原迎撃' : '訓練区域 07 / 模擬戦闘'}</h2><p>${damageKeys.length ? '右腕が損傷しています。整備画面で修理できます。' : '修理が必要な部位はありません。'}</p></div><div class="result-score"><small>RATING</small><strong>${state.result.grade || 'S'}</strong></div></article><div class="result-rewards"><div class="panel reward-card"><span class="reward-icon gold">◉</span><div><small>COIN REWARD</small><strong>+${state.result.coins.toLocaleString()}</strong><em>任務達成報酬</em></div></div><div class="panel reward-card"><span class="reward-icon blue">✦</span><div><small>OPERATOR XP</small><strong>+${state.result.xp} XP</strong><em>次のランクまで ${Math.max(0, 100 - state.xp)} XP</em></div></div><div class="panel reward-card"><span class="reward-icon purple">◇</span><div><small>DAMAGE REPORT</small><strong>${damageTitle}</strong><em>${damageDetail}</em></div></div></div></div><div class="result-actions"><button class="primary-button" data-action="hangar">格納庫へ戻る <span>↗</span></button><button class="ghost-button" data-action="sortie">もう一度出撃</button><button class="secondary-button" data-action="maintenance">整備画面へ</button></div></section>`;
 }
 
 function renderInventory() {
@@ -245,7 +302,7 @@ function prependAssetImage(parent, className, relativePath, alt = '') {
 }
 
 function applyAssetBackdrops() {
-  const view = page.querySelector('.view');
+  const view = page.querySelector('.view, .arena');
   if (!view) return;
   const viewBackdrops = {
     hangar: 'backgrounds/hangar_background.webp',
@@ -260,10 +317,21 @@ function applyAssetBackdrops() {
     const missionAssets = ['missions/training.webp', 'missions/story.webp', 'missions/coop.webp', 'missions/pvp.webp'];
     view.querySelectorAll('.mission-card').forEach((card, index) => prependAssetImage(card, 'mission-background', missionAssets[index]));
   }
-  if (state.view === 'combat') prependAssetImage(view.querySelector('.battle-sky'), 'battle-background', 'backgrounds/battle_plains.webp');
+  if (state.view === 'combat') {
+    view.style.setProperty('--field', 'url("' + new URL(asset('backgrounds/battle_plains.webp'), document.baseURI).href + '")');
+    bindDuel();
+    duelHud();
+  }
 }
 
 function renderView() {
+  if (flight) { flight.dispose(); flight = null; }
+  if (page.dataset.screen !== state.view) {
+    page.dataset.screen = state.view;
+    page.scrollTop = 0;
+    page.parentElement.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
   syncJobs();
   persistState();
   const views = { hangar: renderHangar, customize: renderCustomize, gacha: renderGacha, manufacture: renderManufacture, maintenance: renderMaintenance, sortie: renderSortie, battle: renderSortie, combat: renderBattle, result: renderResult, inventory: renderInventory, missions: renderMissions, codex: renderCodex, market: renderMarket, rankings: renderRankings, social: renderSocial, admin: renderAdmin, settings: renderSettings };
@@ -271,7 +339,7 @@ function renderView() {
   applyAssetBackdrops();
   const activeView = ['sortie', 'battle', 'combat', 'result'].includes(state.view) ? 'battle' : state.view;
   document.querySelectorAll('.nav-item').forEach((item) => item.classList.toggle('active', item.dataset.view === activeView));
-  $('#current-section').textContent = state.view === 'combat' ? 'BATTLE' : activeView.toUpperCase();
+  $('#current-section').textContent = document.querySelector(`.nav-item[data-view="${activeView}"] span:nth-child(2)`)?.textContent || activeView;
   $('#coin-balance').textContent = state.coins.toLocaleString();
   $('#stone-balance').textContent = state.stones.toLocaleString();
   bindEvents();
@@ -300,13 +368,14 @@ function handleAction(action, element) {
   }
   if (action === 'start-training') {
     const mode = element.dataset.mode || 'training';
-    state.battle = { enemyHp: mode === 'story' ? 100 : 78, timer: 608, mode, log: [mode === 'story' ? 'ストーリー任務を開始。怪獣反応を捕捉。' : '戦術リンク確立。交戦区域へ進入。'] };
+    state.battle = newDuel(mode);
     state.view = 'combat';
     renderView();
     showToast(mode === 'story' ? '侵入：平原迎撃を開始しました。' : '訓練区域07へ出撃しました。', 'cyan');
     return;
   }
   if (action === 'select-slot') {
+    if (state.view === 'hangar') state.view = 'customize';
     state.selectedSlot = element.dataset.slot;
     renderView();
     return;
@@ -318,7 +387,13 @@ function handleAction(action, element) {
     return;
   }
   if (action === 'equip') {
-    showToast(`${part(state.selectedSlot).name} を装着しました。`);
+    const slot = state.selectedSlot;
+    state.heavySlots = state.heavySlots.includes(slot)
+      ? state.heavySlots.filter(id => id !== slot)
+      : [...state.heavySlots, slot];
+    PARTS = equippedParts();
+    renderView();
+    showToast(`${part(slot).label}に${state.heavySlots.includes(slot) ? '重装型' : '標準型'}を装着しました。`);
     return;
   }
   if (action === 'draw') {
@@ -339,24 +414,7 @@ function handleAction(action, element) {
     showToast('製造ジョブを開始しました。', 'gold');
     return;
   }
-  if (action === 'attack') {
-    if (state.battle.enemyHp <= 0) return showToast('ターゲットはすでに停止しています。', 'gold');
-    state.battle.enemyHp = Math.max(0, state.battle.enemyHp - (Math.random() > 0.5 ? 8 : 12));
-    state.battle.log.push(state.battle.enemyHp === 0 ? 'ターゲットの炉心を破壊。訓練終了。' : '右腕攻撃を命中。胸部装甲に損傷を確認。');
-    if (state.battle.enemyHp === 0) {
-      state.result = { xp: state.battle.mode === 'story' ? 20 : 8, coins: state.battle.mode === 'story' ? 600 : 0, mode: state.battle.mode };
-      state.xp = Math.min(100, state.xp + state.result.xp);
-      state.coins += state.result.coins;
-      state.damage = state.battle.mode === 'story' ? { rightArm: true } : {};
-      if (state.battle.mode === 'story') state.selectedSlot = 'rightArm';
-      state.view = 'result';
-      renderView();
-      showToast('炉心停止。任務結果を確定しました。', 'gold');
-      return;
-    }
-    renderView();
-    return;
-  }
+  if (['attack','burst','guard','boost','pause','retreat'].includes(action)) return duelMove(action);
   if (action === 'upgrade') {
     const slot = state.selectedSlot;
     const level = state.partLevels[slot] || 1;
@@ -400,8 +458,6 @@ function handleAction(action, element) {
     input.value = '';
     return;
   }
-  if (action === 'guard') { state.battle.log.push('防御姿勢へ移行。被弾ダメージを軽減。'); renderView(); return; }
-  if (action === 'boost') { state.battle.log.push('ブースト噴射。距離を確保。'); renderView(); return; }
 }
 
 function bindEvents() {
@@ -411,18 +467,31 @@ function bindEvents() {
 
 document.addEventListener('keydown', (event) => {
   if (state.view !== 'combat') return;
-  const shortcuts = { q: 'attack', e: 'attack', g: 'guard', ' ': 'boost' };
+  const key = event.key.toLowerCase();
+  if (key==='c' && !event.repeat) { toggleLock(true); return; }
+  if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','r','f','q'].includes(key)) {
+    event.preventDefault();
+    if (!state.battle.paused && !event.repeat) keys.add(key);
+  }
+  const shortcuts = { q: 'attack', e: 'burst', escape: 'pause', g: 'guard', ' ': 'boost' };
   const action = shortcuts[event.key.toLowerCase()];
-  if (!action) return;
+  if (!action || event.repeat) return;
   event.preventDefault();
   handleAction(action, { dataset: { action } });
 });
 
-window.setInterval(() => {
-  if (state.view !== 'battle' || state.battle.timer <= 0) return;
-  state.battle.timer -= 1;
-  const timer = document.querySelector('[data-timer]');
-  if (timer) timer.textContent = fmtTime(state.battle.timer);
-}, 1000);
-
+if (state.view === 'combat') state.battle = newDuel('training');
+let previousTick = performance.now();
+function frame(now) {
+  let remaining = Math.min(0.5,(now-previousTick)/1000);
+  previousTick = now;
+  while (remaining>0 && state.view==='combat') {
+    const step = Math.min(remaining,1/60);
+    advanceDuel(step);
+    remaining -= step;
+  }
+  if (flight && !state.battle.paused) drawField();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 renderView();
