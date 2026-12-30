@@ -235,7 +235,11 @@ function renderMaintenance() {
 }
 
 function renderSortie() {
-  return `<section class="view sortie-view"><div class="page-heading"><div><p class="eyebrow red">OPERATIONS / SORTIE CONTROL</p><h1>出撃準備 <span>//</span> SELECT MISSION</h1><p class="subheading">任務種別を選択し、装備検査を通過して戦闘へ進みます。</p></div><button class="ghost-button" data-action="customize">装備を確認 <span>↗</span></button></div><div class="sortie-layout"><article class="panel sortie-map" style="--screen-bg:url('${asset('backgrounds/dust_basin.webp')}')"><div class="map-noise"></div><div class="map-radar"></div><div class="map-copy"><span class="section-label">CURRENT THEATRE / REGION 07</span><h2>DUST BASIN</h2><p>資源採掘跡地に発生した未知の反応。訓練用ターゲットを投入し、現在の機体出力を確認します。</p><div class="map-stats"><span><b>01</b> HOSTILE</span><span><b>LOW</b> THREAT</span><span><b>∞</b> SECONDS</span></div></div><div class="map-corner">SIMULATION<br/>AUTHORIZED</div></article><div class="mission-cards"><button class="mission-card selected" style="--mission-card-bg:url('${asset('missions/training.webp')}')" data-action="start-training" data-mode="training"><span class="mission-icon blue">⊕</span><div><small>RECOMMENDED / 01</small><strong>模擬戦闘</strong><p>敵をロックして旋回・上昇。赤い射線を避けて60秒以内に撃破！</p><em>損傷なし　勝利 +8 XP</em></div><b>›</b></button><button class="mission-card" style="--mission-card-bg:url('${asset('missions/story.webp')}')" data-action="start-training" data-mode="story"><span class="mission-icon gold">◈</span><div><small>STORY / CHAPTER 01</small><strong>侵入：平原迎撃</strong><p>鉱物捕食型の怪獣を討伐し、600コインと20 XPを獲得します。</p><em>推奨ランク 10　報酬あり</em></div><b>›</b></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/coop.webp')}')"><span class="mission-icon purple">♙</span><div><small>CO-OP / 4 PLAYERS</small><strong>協力討伐</strong><p>最大4人で同一の怪獣を討伐します。</p><em>Phase 8でオンライン接続</em></div><span class="lock-label">LOCKED</span></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/pvp.webp')}')"><span class="mission-icon red">⚔</span><div><small>PVP / 1V1・2V2</small><strong>対戦</strong><p>ランクマッチとフレンドマッチを準備中です。</p><em>Phase 9でオンライン接続</em></div><span class="lock-label">LOCKED</span></button></div></div><div class="sortie-check panel"><span class="check-icon">✓</span><div><strong>出撃前検査：PASS</strong><p>7部位装備済み / ${state.damage.rightArm ? '右腕損傷中' : '損傷なし'}</p></div><span class="check-code">LOADOUT SNAPSHOT / V.01</span></div></section>`;
+  const city=state.theatre!=='basin';
+  return `<section class="view sortie-view"><div class="page-heading"><div><p class="eyebrow red">OPERATIONS / SORTIE CONTROL</p><h1>出撃準備 <span>//</span> SELECT MISSION</h1><p class="subheading">戦場を切り替えてから、模擬戦闘かストーリーを選びます。</p></div><button class="ghost-button" data-action="customize">装備を確認 <span>↗</span></button></div><div class="theatre-select">
+    <button data-action="theatre" data-map="city" aria-pressed="${city}">市街地　湾岸第七区</button>
+    <button data-action="theatre" data-map="basin" aria-pressed="${!city}">採掘場　ダスト盆地</button>
+    </div><div class="sortie-layout"><article class="panel sortie-map" style="--screen-bg:url('${asset('backgrounds/dust_basin.webp')}')"><div class="map-noise"></div><div class="map-radar"></div><div class="map-copy"><span class="section-label">CURRENT THEATRE / REGION 07</span><h2>${city?'湾岸第七区':'DUST BASIN'}</h2><p>${city?'ビルで射線を切り、屋上から反撃。怪獣が迫ると建物は崩壊します。':'遮蔽物の少ない採掘跡地。空中戦と回避の練習に。'}</p><div class="map-stats"><span><b>01</b> HOSTILE</span><span><b>LOW</b> THREAT</span><span><b>60</b> SECONDS</span></div></div><div class="map-corner">SIMULATION<br/>AUTHORIZED</div></article><div class="mission-cards"><button class="mission-card selected" style="--mission-card-bg:url('${asset('missions/training.webp')}')" data-action="start-training" data-mode="training"><span class="mission-icon blue">⊕</span><div><small>RECOMMENDED / 01</small><strong>模擬戦闘</strong><p>敵をロックして旋回・上昇。赤い射線を避けて60秒以内に撃破！</p><em>損傷なし　勝利 +8 XP</em></div><b>›</b></button><button class="mission-card" style="--mission-card-bg:url('${asset('missions/story.webp')}')" data-action="start-training" data-mode="story"><span class="mission-icon gold">◈</span><div><small>STORY / CHAPTER 01</small><strong>${city?'侵入：湾岸迎撃':'侵入：平原迎撃'}</strong><p>鉱物捕食型の怪獣を討伐し、600コインと20 XPを獲得します。</p><em>推奨ランク 10　報酬あり</em></div><b>›</b></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/coop.webp')}')"><span class="mission-icon purple">♙</span><div><small>CO-OP / 4 PLAYERS</small><strong>協力討伐</strong><p>最大4人で同一の怪獣を討伐します。</p><em>Phase 8でオンライン接続</em></div><span class="lock-label">LOCKED</span></button><button class="mission-card locked" style="--mission-card-bg:url('${asset('missions/pvp.webp')}')"><span class="mission-icon red">⚔</span><div><small>PVP / 1V1・2V2</small><strong>対戦</strong><p>ランクマッチとフレンドマッチを準備中です。</p><em>Phase 9でオンライン接続</em></div><span class="lock-label">LOCKED</span></button></div></div><div class="sortie-check panel"><span class="check-icon">✓</span><div><strong>出撃前検査：PASS</strong><p>7部位装備済み / ${state.damage.rightArm ? '右腕損傷中' : '損傷なし'}</p></div><span class="check-code">LOADOUT SNAPSHOT / V.01</span></div></section>`;
 }
 
 function renderResult() {
@@ -244,7 +248,7 @@ function renderResult() {
   const damageKeys = Object.keys(state.damage || {});
   const damageTitle = damageKeys.length ? 'RIGHT ARM / REPAIR REQUIRED' : 'ALL CLEAR';
   const damageDetail = damageKeys.length ? '整備・強化で完全修理してください。' : '修理不要';
-  return `<section class="view result-view"><div class="result-header"><span class="eyebrow cyan">MISSION RESULT</span><h1>${won ? '任務完了 // VICTORY' : '任務失敗 // DEFEAT'}</h1><p>${won ? '敵の炉心を破壊しました。' : state.battle.hp ? '時間切れ' : '機体停止'}　${summary}</p></div><div class="result-layout"><article class="panel result-hero"><div class="result-emblem">${won ? '✓' : '×'}</div><div><span class="section-label">COMBAT SUMMARY</span><h2>${state.battle.mode === 'story' ? '侵入：平原迎撃' : '訓練区域 07 / 模擬戦闘'}</h2><p>${damageKeys.length ? '右腕が損傷しています。整備画面で修理できます。' : '修理が必要な部位はありません。'}</p></div><div class="result-score"><small>RATING</small><strong>${state.result.grade || 'S'}</strong></div></article><div class="result-rewards"><div class="panel reward-card"><span class="reward-icon gold">◉</span><div><small>COIN REWARD</small><strong>+${state.result.coins.toLocaleString()}</strong><em>任務達成報酬</em></div></div><div class="panel reward-card"><span class="reward-icon blue">✦</span><div><small>OPERATOR XP</small><strong>+${state.result.xp} XP</strong><em>次のランクまで ${Math.max(0, 100 - state.xp)} XP</em></div></div><div class="panel reward-card"><span class="reward-icon purple">◇</span><div><small>DAMAGE REPORT</small><strong>${damageTitle}</strong><em>${damageDetail}</em></div></div></div></div><div class="result-actions"><button class="primary-button" data-action="hangar">格納庫へ戻る <span>↗</span></button><button class="ghost-button" data-action="sortie">もう一度出撃</button><button class="secondary-button" data-action="maintenance">整備画面へ</button></div></section>`;
+  return `<section class="view result-view"><div class="result-header"><span class="eyebrow cyan">MISSION RESULT</span><h1>${won ? '任務完了 // VICTORY' : '任務失敗 // DEFEAT'}</h1><p>${won ? '敵の炉心を破壊しました。' : state.battle.hp ? '時間切れ' : '機体停止'}　${summary}</p></div><div class="result-layout"><article class="panel result-hero"><div class="result-emblem">${won ? '✓' : '×'}</div><div><span class="section-label">COMBAT SUMMARY</span><h2>${state.battle.mode === 'story' ? (state.battle.city?'侵入：湾岸迎撃':'侵入：平原迎撃') : '訓練区域 07 / 模擬戦闘'}</h2><p>${damageKeys.length ? '右腕が損傷しています。整備画面で修理できます。' : '修理が必要な部位はありません。'}</p></div><div class="result-score"><small>RATING</small><strong>${state.result.grade || 'S'}</strong></div></article><div class="result-rewards"><div class="panel reward-card"><span class="reward-icon gold">◉</span><div><small>COIN REWARD</small><strong>+${state.result.coins.toLocaleString()}</strong><em>任務達成報酬</em></div></div><div class="panel reward-card"><span class="reward-icon blue">✦</span><div><small>OPERATOR XP</small><strong>+${state.result.xp} XP</strong><em>次のランクまで ${Math.max(0, 100 - state.xp)} XP</em></div></div><div class="panel reward-card"><span class="reward-icon purple">◇</span><div><small>DAMAGE REPORT</small><strong>${damageTitle}</strong><em>${damageDetail}</em></div></div></div></div><div class="result-actions"><button class="primary-button" data-action="hangar">格納庫へ戻る <span>↗</span></button><button class="ghost-button" data-action="sortie">もう一度出撃</button><button class="secondary-button" data-action="maintenance">整備画面へ</button></div></section>`;
 }
 
 function renderInventory() {
@@ -288,7 +292,8 @@ function renderAdmin() {
 }
 
 function renderSettings() {
-  return `<section class="view settings-view"><div class="page-heading"><div><p class="eyebrow cyan">SYSTEM / PREFERENCES</p><h1>設定 <span>//</span> SYSTEM</h1><p class="subheading">試作版の表示・操作に関する設定です。</p></div></div><div class="settings-layout"><article class="panel settings-panel"><div class="panel-title"><div><span class="section-label">DISPLAY</span><h3>画質設定</h3></div><span class="setting-value">HIGH</span></div><div class="setting-row"><div><strong>描画品質</strong><small>低性能端末ではMEDIUMを推奨</small></div><div class="segmented"><button>LOW</button><button>MED</button><button class="active">HIGH</button></div></div><div class="setting-row"><div><strong>画面揺れ</strong><small>被弾時のカメラエフェクト</small></div><label class="toggle"><input type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>画面フラッシュ</strong><small>警告エフェクトを抑制</small></div><label class="toggle"><input type="checkbox"><span></span></label></div></article><article class="panel settings-panel"><div class="panel-title"><div><span class="section-label">AUDIO & ACCOUNT</span><h3>サウンド・アカウント</h3></div></div><div class="setting-row"><div><strong>マスター音量</strong><small>SE・BGM共通</small></div><input class="range" type="range" value="74"><b>74%</b></div><div class="setting-row"><div><strong>認証状態</strong><small>開発用ローカルセッション</small></div><span class="online-pill">DEMO SESSION</span></div><div class="info-banner compact"><span>i</span><p>本プロトタイプでは認証・DB・通信は未接続です。正式版ではサーバー側で機体データを管理します。</p></div></article></div></section>`;
+  const quality=state.quality || 'auto';
+  return `<section class="view settings-view"><div class="page-heading"><div><p class="eyebrow cyan">SYSTEM / PREFERENCES</p><h1>設定 <span>//</span> SYSTEM</h1><p class="subheading">試作版の表示・操作に関する設定です。</p></div></div><div class="settings-layout"><article class="panel settings-panel"><div class="panel-title"><div><span class="section-label">DISPLAY</span><h3>画質設定</h3></div><span class="setting-value">${quality.toUpperCase()}</span></div><div class="setting-row"><div><strong>描画品質</strong><small>低性能端末ではMEDIUMを推奨</small></div><div class="segmented"> ${['auto','low','medium','high'].map(v=>`<button data-quality="${v}" class="${quality===v?'active':''}">${v.toUpperCase()}</button>`).join('')}</div></div><div class="setting-row"><div><strong>画面揺れ</strong><small>被弾時のカメラエフェクト</small></div><label class="toggle"><input type="checkbox" id="shake-setting" ${state.shake===false?"":"checked"}><span></span></label></div><div class="setting-row"><div><strong>画面フラッシュ</strong><small>警告エフェクトを抑制</small></div><label class="toggle"><input type="checkbox" id="flash-setting" ${state.dimFlash?"checked":""}><span></span></label></div></article><article class="panel settings-panel"><div class="panel-title"><div><span class="section-label">AUDIO & ACCOUNT</span><h3>サウンド・アカウント</h3></div></div><div class="setting-row"><div><strong>マスター音量</strong><small>SE・BGM共通</small></div><input class="range" type="range" id="master" value="${state.volume??45}"><b>${state.volume??45}%</b></div><div class="setting-row"><div><strong>認証状態</strong><small>開発用ローカルセッション</small></div><span class="online-pill">DEMO SESSION</span></div><div class="info-banner compact"><span>i</span><p>本プロトタイプでは認証・DB・通信は未接続です。正式版ではサーバー側で機体データを管理します。</p></div></article></div></section>`;
 }
 
 function prependAssetImage(parent, className, relativePath, alt = '') {
@@ -313,7 +318,14 @@ function applyAssetBackdrops() {
   };
   if (viewBackdrops[state.view]) prependAssetImage(view, 'screen-backdrop', viewBackdrops[state.view]);
   if (['sortie', 'battle'].includes(state.view)) {
-    prependAssetImage(view.querySelector('.sortie-map'), 'panel-background', 'backgrounds/dust_basin.webp');
+    if(state.theatre==='basin') prependAssetImage(view.querySelector('.sortie-map'), 'panel-background', 'backgrounds/dust_basin.webp');
+    else {
+      const img=document.createElement('img');
+      img.src=flightTextures.city;
+      img.alt='';
+      img.className='panel-background';
+      view.querySelector('.sortie-map').prepend(img);
+    }
     const missionAssets = ['missions/training.webp', 'missions/story.webp', 'missions/coop.webp', 'missions/pvp.webp'];
     view.querySelectorAll('.mission-card').forEach((card, index) => prependAssetImage(card, 'mission-background', missionAssets[index]));
   }
@@ -366,12 +378,18 @@ function handleAction(action, element) {
     showToast('任務種別を選択してください。', 'cyan');
     return;
   }
+  if (action==='theatre') {
+    state.theatre=element.dataset.map;
+    renderView();
+    return;
+  }
   if (action === 'start-training') {
+    enableAudio();
     const mode = element.dataset.mode || 'training';
     state.battle = newDuel(mode);
     state.view = 'combat';
     renderView();
-    showToast(mode === 'story' ? '侵入：平原迎撃を開始しました。' : '訓練区域07へ出撃しました。', 'cyan');
+    showToast(mode === 'story' ? '迎撃任務を開始しました。' : '訓練区域07へ出撃しました。', 'cyan');
     return;
   }
   if (action === 'select-slot') {
@@ -461,6 +479,10 @@ function handleAction(action, element) {
 }
 
 function bindEvents() {
+  document.querySelectorAll('[data-quality]').forEach(btn=>btn.onclick=()=>{state.quality=btn.dataset.quality==='auto'?null:btn.dataset.quality;renderView();});
+  $('#master')?.addEventListener('input',e=>{state.volume=+e.target.value;e.target.nextElementSibling.textContent=state.volume+'%';persistState();});
+  $('#shake-setting')?.addEventListener('change',e=>{state.shake=e.target.checked;persistState();});
+  $('#flash-setting')?.addEventListener('change',e=>{state.dimFlash=e.target.checked;persistState();});
   document.querySelectorAll('[data-view]').forEach((element) => element.addEventListener('click', () => { state.view = element.dataset.view; renderView(); }));
   document.querySelectorAll('[data-action]').forEach((element) => element.addEventListener('click', () => handleAction(element.dataset.action, element)));
 }
@@ -468,8 +490,10 @@ function bindEvents() {
 document.addEventListener('keydown', (event) => {
   if (state.view !== 'combat') return;
   const key = event.key.toLowerCase();
+  const tools={t:'target',z:'cycle',m:'missile',v:'melee',j:'jump',x:'reload'};
+  if(tools[key]){if(!event.repeat)specialAction(tools[key]);return;}
   if (key==='c' && !event.repeat) { toggleLock(true); return; }
-  if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','r','f','q'].includes(key)) {
+  if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','r','f','q','shift'].includes(key)) {
     event.preventDefault();
     if (!state.battle.paused && !event.repeat) keys.add(key);
   }

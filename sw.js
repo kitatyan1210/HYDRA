@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hydra-prototype-v14';
+const CACHE_NAME = 'hydra-prototype-v20';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,18 @@ const APP_SHELL = [
   './src/combat.js',
   './public/vendor/three.min.js',
   './public/flight-textures.js',
+  './public/city-sky.js',
+  './src/city.js',
   './src/flight.js',
+  './src/instruments.js',
+  './public/mineral.js',
+  './src/basalt.js',
+  './src/optics.js',
+  './src/tactics.js',
+  './public/vendor/gltf.min.js',
+  './public/models/vesper-local.js',
+  './public/models/vesper.glb',
+  './public/models/district-seven.glb',
   './src/styles.css',
   ...['head','chest','rightArm','leftArm','rightLeg','leftLeg','engine'].flatMap(slot =>
     ['', '-heavy'].map(suffix => './public/assembly/' + slot + suffix + '.webp')),
