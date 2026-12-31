@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+body{margin:0;background:#081317;color:#edf9f8;font:15px system-ui,sans-serif}
+.bay{min-height:100dvh;background:linear-gradient(95deg,#051015fa,#06191eb0 42%,#05101520),url('/unity/hangar.png') center/cover fixed;padding:0 5vw 2vh}
+.bay header,.bay footer,.slot{display:flex;align-items:center;gap:12px}
+.bay header{min-height:68px;border-bottom:1px solid #91d3cf50;flex-wrap:wrap}
+.bay b{letter-spacing:.22em;font-size:20px}
+.bay small{color:#89dfd2;letter-spacing:.14em;font-weight:700}
+.bay header span,.bay footer button:last-child{margin-left:auto}
+.bay form,.bay section{max-width:440px;padding:clamp(18px,3vw,36px);margin-top:4vh;background:#08171ee8;border:1px solid #6f9f9f55;border-top:3px solid #78dfd0}
+.bay form{margin-top:clamp(12px,5vh,60px);display:grid;gap:16px}
+.bay h1{font-size:clamp(28px,4vw,42px);letter-spacing:.055em;margin:8px 0}
+.bay input,.bay button{font:inherit;border:1px solid #547279;background:#0a222c;color:inherit;padding:10px 16px;border-radius:3px}
+.bay input{display:block;width:100%;margin-top:6px}
+.bay button{cursor:pointer;font-weight:650}
+.bay button:hover,.bay button[aria-pressed=true]{border-color:#80eddb;color:#90fce8;background:#123e42}
+.bay button:disabled{opacity:.55;cursor:default}
+.bay .primary{background:#ffb55e;border-color:#ffb55e;color:#1a1710}
+.slot{border-top:1px solid #63858c44;padding:5px 0}
+.slot strong{flex:1}
+.slot button{padding:6px 18px}
+.bay article{max-width:min(100%,145vh);margin:auto}
+.bay iframe{display:block;width:100%;height:calc(100dvh - 155px);border:0}
+.bay footer{margin-top:14px;flex-wrap:wrap}
+.bay form p{font-size:13px;line-height:1.6;margin:6px 0 0;color:#bed1d5}
+.bay .password-row{display:flex;align-items:stretch;margin-top:6px;gap:6px}
+.bay .password-row input{min-width:0;margin-top:0}
+.bay .password-row button{flex:none;padding:6px 12px}
+.bay .suggest{font-size:13px;padding:6px 0;background:transparent;border:none;color:#89dfd2;text-decoration:underline;text-underline-offset:3px}
+.bay input[aria-invalid=true]{border-color:#ff997d}
+.bay [role=alert]{background:#441f18;color:#ffe1d9;padding:10px 12px;border-left:3px solid #ff997d}
+.workshop{display:flex;align-items:center;justify-content:space-between;gap:3vw}
+.workshop section{width:100%}
+.workshop figure{position:relative;order:1;flex:1;max-width:52vw;height:min(76vh,62vw);margin:0;filter:drop-shadow(0 18px 16px #0008)}
+.workshop img{position:absolute;width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){.workshop{display:block}.workshop figure{height:28vh;margin:10px auto}.workshop section{margin:0 auto}}
+@media(max-width:600px){.bay header small{display:none}.bay{padding:0 3vw 12px}.bay header{font-size:12px;gap:5px}.bay button{padding:8px}.bay b{font-size:14px}}
+@media(min-width:680px) and (max-height:570px){
+  .bay header{min-height:42px}
+  .bay form{grid-template-columns:1fr 1fr;gap:10px 18px;max-width:800px;padding:14px 20px;margin:10px auto}
+  .bay form>div:first-child,.bay form>p{grid-column:1/-1}
+  .bay form h1{font-size:23px;display:inline;margin-left:14px}
+}
+.bay form,.bay section{box-shadow:0 22px 64px #0006;backdrop-filter:blur(14px)}
+.bay button:focus-visible,.bay input:focus-visible{outline:2px solid #92ffea;outline-offset:3px}
+.workshop figure{background:radial-gradient(ellipse 30% 4% at 50% 85%,#01070be8,transparent),radial-gradient(ellipse at center,#365269aa,#08141e75 72%);border-block:1px solid #7bd6df52;max-width:58vw}
+.workshop canvas,.workshop img{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.workshop canvas{cursor:grab;outline-offset:-3px}
+.workshop canvas:active{cursor:grabbing}
+.workshop figcaption{pointer-events:none;position:absolute;bottom:0;left:0;right:0;padding:10px;text-align:center;font-size:12px;letter-spacing:.13em;color:#c2f3ef;background:linear-gradient(transparent,#06131b)}
+.workshop section small{display:block;margin-bottom:10px}
+.slot button[aria-pressed=true]{box-shadow:inset 0 -2px #80eddb}
+.bay article footer{font-size:13px;line-height:1.7}
+@media(max-width:760px){.workshop figure{max-width:100%;height:42vh;min-height:220px}}
+.identity{display:none}
+@media(min-width:1050px) and (min-height:580px){
+ .identity{display:block;position:absolute;right:7vw;top:34vh;text-align:right;text-shadow:0 3px 15px #000}
+ .identity div{font:bold clamp(56px,7vw,126px)/1.2 system-ui;letter-spacing:.09em}
+ .identity p{letter-spacing:.2em;border-top:1px solid #acf4ed88;padding-top:16px}
+}
+.bay .spec{display:flex;gap:10px;justify-content:space-between;margin:16px 0;color:#96c5c7;font-size:12px}
+.bay .spec b{color:#edf9f8;font:600 16px ui-monospace,monospace;letter-spacing:0}
+@media(max-width:370px){.bay .spec b{display:block}}

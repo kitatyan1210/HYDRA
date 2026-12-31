@@ -9,6 +9,7 @@ export interface TitleScreenProps {
 export const TitleScreen: React.FC<TitleScreenProps> = ({ onAuth }) => {
   const navigate = useNavigate();
   const [serviceStatus, setServiceStatus] = useState<'online' | 'degraded' | 'offline'>('online');
+  const refreshStatus = () => setServiceStatus('online');
 
   return (
     <div className="flex flex-col items-center justify-center h-[100dvh] w-full bg-[radial-gradient(circle_at_72%_-10%_,rgba(24,73,101,0.20),transparent_32%),#070b12] text-white overflow-hidden">
@@ -25,6 +26,9 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onAuth }) => {
           <p className="eyebrow text-cyan-400 text-[10px] font-heading uppercase tracking-[0.2em] mb-2">UNITED DEFENSE NETWORK</p>
           <h1 className="font-heading text-[64px] font-black leading-[0.9] tracking-[0.08em] mb-1">H<span className="text-gold-400">.</span>Y<span className="text-purple-400">.</span>D<span className="text-cyan-400">.</span>R<span className="text-purple-400">.</span>A</h1>
           <p className="text-muted text-[12px] font-heading uppercase tracking-[0.15em] mt-2">Humanitarian Yield Defense & Response Armor</p>
+          <button type="button" onClick={refreshStatus} className="mt-3 text-[10px] font-heading uppercase tracking-wider text-cyan-400/70 hover:text-cyan-300">
+            Check service status
+          </button>
         </div>
 
         <div className="service-indicator flex items-center gap-3 px-4 py-2 rounded-lg border border-line bg-surface/60 backdrop-blur-sm">

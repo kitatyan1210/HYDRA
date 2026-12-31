@@ -1,0 +1,1 @@
+1920x1080  5745 frames / 65.021s = 88.36 fps; p95 11.41ms; hp 12; simulation 64.20s; ended False

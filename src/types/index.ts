@@ -31,10 +31,10 @@ export type Rarity = 'N' | 'R' | 'SR' | 'SSR' | 'UR';
 
 export const RARITY_COLORS: Record<Rarity, string> = {
   N: '#ffffff',
-  R: var(--cyan),
-  SR: var(--purple),
-  SSR: var(--gold),
-  UR: var(--red),
+  R: '#52d8ff',
+  SR: '#b783ff',
+  SSR: '#ffb84d',
+  UR: '#ff647c',
 };
 
 export type PartCondition = 'NORMAL' | 'DAMAGED' | 'BROKEN';

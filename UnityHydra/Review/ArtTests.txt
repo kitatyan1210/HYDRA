@@ -1,0 +1,24 @@
+﻿PASS Blender mesh coverage
+PASS FR04 loadout mass and stats
+PASS slot 0
+PASS slot 1
+PASS slot 2
+PASS slot 3
+PASS slot 4
+PASS slot 5
+PASS slot 6
+PASS jump
+PASS thruster interlock
+PASS recharge and landing
+PASS MG hit
+PASS heavy shot
+PASS guided missile
+PASS blade
+PASS shield blocks beam
+PASS invulnerable dodge
+PASS head and leg failure
+PASS line of sight blocked
+PASS roof landing
+PASS destruction releases cover
+PASS victory
+PASS timeout

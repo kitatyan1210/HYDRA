@@ -5,3 +5,8 @@ dist/
 prototype-check*.png
 prototype-mobile-check.png
 check-*.png
+
+.local/
+__pycache__/
+*.sqlite3
+*.pyc

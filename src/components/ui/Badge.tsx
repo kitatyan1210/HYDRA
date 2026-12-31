@@ -2,6 +2,7 @@ import React from 'react';
 
 export interface BadgeProps {
   variant?: 'cyan' | 'gold' | 'purple' | 'red' | 'green' | 'muted';
+  className?: string;
   children: React.ReactNode;
 }
 

@@ -18,6 +18,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onSuccess }) => {
   const [error, setError] = useState<string | null>(null);
 
   const handleProvider = async (id: string) => {
+    if (!id) {
+      setError('Provider not found.');
+      return;
+    }
     setError(null);
     try {
       await new Promise((r) => setTimeout(r, 800));

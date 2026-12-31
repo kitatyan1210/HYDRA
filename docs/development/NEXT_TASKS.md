@@ -1,0 +1,3 @@
+﻿# NEXT_TASKS.md
+
+See MORNING_REPORT.md

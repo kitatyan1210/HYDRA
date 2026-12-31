@@ -1,5 +1,3 @@
-import React from 'react';
-
 export interface TopbarProps {
   currency: { coin: number; stone: number };
 }

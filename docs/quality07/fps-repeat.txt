@@ -1,0 +1,2 @@
+NVIDIA GeForce RTX 3050 1920x1080 quality=1 shadows=HardOnly frames=659 seconds=12.01 fps=54.88
+NVIDIA GeForce RTX 3050 1920x1080 quality=1 shadows=HardOnly frames=687 seconds=12.01 fps=57.21

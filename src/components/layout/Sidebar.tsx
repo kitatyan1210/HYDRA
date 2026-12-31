@@ -1,7 +1,4 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Badge } from './ui/Badge';
-import { Button } from './ui/Button';
 
 export interface NavItem {
   id: string;
@@ -11,6 +8,7 @@ export interface NavItem {
   shortcut?: string;
   badge?: number;
   dev?: boolean;
+  caption?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -31,7 +29,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'settings', label: '設定', icon: '⚙', view: 'settings' },
 ];
 
-export const Sidebar = ({ activeView, currency }: { activeView: string; currency: { coin: number; stone: number } }) => {
+export const Sidebar = ({ activeView }: { activeView: string }) => {
   const navigate = useNavigate();
 
   return (
@@ -54,7 +52,7 @@ export const Sidebar = ({ activeView, currency }: { activeView: string; currency
         </div>
         <div className="operator-meta grid gap-1 min-w-0">
           <span className="label text-[9px] font-heading tracking-wider text-muted uppercase">OPERATOR</span>
-          <strong className="text-[12px] font-bold whitespace-nowrap truncate">{currency.coin >= 0 ? 'パイロット' : 'パイロット'}</strong>
+          <strong className="text-[12px] font-bold whitespace-nowrap truncate">パイロット</strong>
           <span className="online-dot text-[9px] font-heading tracking-wider text-green-400">ONLINE / RANK 1</span>
         </div>
         <span className="chevron ml-auto text-muted">⌄</span>
@@ -91,11 +89,6 @@ export const Sidebar = ({ activeView, currency }: { activeView: string; currency
             <small className="ml-auto text-[8px] text-red-500 font-heading uppercase tracking-wider">DEV</small>
           </button>
         ))}
-
-        {NAV_ITEMS.filter((item) => !item.caption && !item.dev && item.id !== 'hangar' && item.id !== 'customize' && item.id !== 'battle' && item.id !== 'manufacture' && item.id !== 'gacha' && item.id !== 'maintenance').map((item) => {
-          // This won't render since we already handled all non-dev items above
-          return null;
-        })}
       </nav>
 
       <div className="sidebar-footer mt-auto grid gap-2.5">

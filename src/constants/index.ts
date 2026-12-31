@@ -1,3 +1,5 @@
+import type { Player, WalletBalance } from '@/types';
+
 export const INITIAL_MECH_NAME = 'H-01 STANDARD';
 
 export const BASE_PARTS: Record<string, any> = {
@@ -124,6 +126,9 @@ export const DEFAULT_WALLET: WalletBalance = {
   coin: 5000,
   stone: 100,
 };
+
+export { SLOTS, SLOT_LABELS } from '@/types';
+export { RARITY_COLORS } from '@/types';
 
 export const RARITY_LABELS: Record<string, string> = {
   N: 'ノーマル',

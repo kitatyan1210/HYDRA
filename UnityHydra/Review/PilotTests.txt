@@ -1,0 +1,16 @@
+﻿PASS first load
+PASS engine power
+PASS preview isolation
+PASS recipe gate
+PASS first clear
+PASS repeat clear
+PASS damage gate
+PASS repair once
+PASS queue and timer
+PASS collect once
+PASS manufactured bonus
+PASS no partial debit
+PASS upgrade cap
+PASS stationary drill
+PASS moving drill
+PASS daily reset

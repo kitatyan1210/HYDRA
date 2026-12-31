@@ -12,6 +12,10 @@ export default defineConfig({
   server: {
     port: 8077,
     open: true,
+    proxy: {
+      '/api': 'http://127.0.0.1:8091',
+      '/unity': 'http://127.0.0.1:8091',
+    },
   },
   build: {
     outDir: 'dist',

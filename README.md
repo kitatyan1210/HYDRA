@@ -1,6 +1,10 @@
 # H.Y.D.R.A | BAY 07
 
-## ブラウザで遊ぶ
+## 統合試遊版
+
+Windows で [HYDRA PLAY.cmd](HYDRA%20PLAY.cmd) を起動。初回は「新規登録」から始める。装備・戦績・通貨はこのPCのPostgreSQLに保存される。[起動手順と制約](PLAY.md)
+
+## Unity 単体版をブラウザで遊ぶ
 
 Windows で「HYDRA WEB.cmd」をダブルクリック。Unity Editor は不要です。ローカルの Python 3 で Web 版を配信し、この PC の既定ブラウザで開きます。標準のアドレスは http://127.0.0.1:8077/ です。再起動後はもう一度同じファイルを開きます。
 
@@ -15,3 +19,7 @@ Windows で「HYDRA WEB.cmd」をダブルクリック。Unity Editor は不要�
 現在の開発対象は Windows 向けの [Unity 版](UnityHydra/README.md) です。Unity Hub で `UnityHydra` を開き、Unity 6000.0.85f2 で `Assets/Bay07.unity` を再生します。初回は HYDRA → Prepare Bay 07 を実行してください。
 
 企画書・設計書（01〜08）には旧ブラウザ版の記述が残っています。旧版のソース、素材、テスト、開発ステータスは Git コミット `fc03b2b` にあります。
+
+## 開発資料
+
+[企画・設計・開発記録の一覧](docs/README.md) ・ [描画更新版の起動と制作手順](docs/quality07/README.md) ・ [開発報告](MORNING_REPORT.md) ・ [試験結果](TEST_RESULTS.md)

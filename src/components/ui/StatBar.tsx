@@ -1,5 +1,3 @@
-import React from 'react';
-
 export interface StatBarProps {
   label: string;
   value: string | number;
